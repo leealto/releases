@@ -1,13 +1,13 @@
 {
-  "version": "0.3.3",
-  "notes": "메모 본문의 글자에 6가지 색을 칠할 수 있고, 메모 카드에서도 서식이 그대로 보이며, 크기를 키운 카드는 내용이 더 보입니다. 글자 색은 모든 기기를 0.3.3으로 업데이트한 뒤 써 주세요.",
-  "pub_date": "2026-11-30T14:30:20Z",
+  "version": "0.3.4",
+  "notes": "글자를 고르면 뜨는 메뉴에서 글자 색·형광펜 색을 바로 골라 칠할 수 있고, 색 견본이 메모 바탕 위 실제 모습으로 보입니다. 글자 색은 모든 기기를 새 판으로 업데이트한 뒤 써 주세요.",
+  "pub_date": "2026-11-30T16:33:18Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.3/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlVpT0s3clhMcitkY1NDWjh0NUZtZHBadkYwM2JlTGp1YXJmcWZUS04xOENINXJkM0VKdzB1WExsSUVsV0dkZHgvZ3FCYWZBT3U2WllvZ0V6QWRsU0FvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDQ4OTQ2CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4zCkc5M3JaTTFpNHlIbitLcW1acjlpZnFlTmRuaHBuRHpoT21rMlFXSXAwUHZIemljRlk1bE5ITDV1RStsWUZUYVdOUHVsaFJmQm1hdHhOS1R5c1RtNUFnPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.4/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmRrTHh1cmtoeVNiQUNhT1VEYkJHOWdHSlhUeUFDVThkamFmMTVtalY1UWRLMHFRazdJMnlVSUpCN3lBQzNYWjV4bDRodm54WUhrSThTS2h4UXNiN3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDU2MzQ1CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy40CndWREsvZkwzTGdmTmhBTjlRNElyWWUrOVc0OVlqSzdZVmtVdExpRkZmb0ZDWGp6a0l4NnR1VXM1SEszTlY4bk44WWxBRG5VZDJTMGJTZjQ4WHpqTkFBPT0K"
     }
   },
   "size": 11478528,
-  "sha256": "78AB87C753D051BFDDE7AA85BD95D6163F3F25701E131F371C0408F654B2B48A"
+  "sha256": "50C752CE78642959450E000829194306D55438A88807CBEA4A76AFE2ABB857C5"
 }
