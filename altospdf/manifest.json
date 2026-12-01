@@ -1,9 +1,9 @@
 {
   "app": "altospdf",
-  "version": "1.9.3",
-  "url": "https://github.com/SKIN-CODE/releases/releases/download/altospdf-v1.9.3/altosPDF.exe",
-  "size": 69034944,
-  "sha256": "76EF9DF93B96F710011CE56E54A73CBE773379584BBB24FF7C2B712241895337",
-  "released": "2026-11-13",
-  "notes": "아이콘을 도형 크기에 맞춰 키우고 배경을 투명으로 변경, 앱 안 로고 교체"
+  "version": "1.9.4",
+  "url": "https://github.com/SKIN-CODE/releases/releases/download/altospdf-v1.9.4/altosPDF.exe",
+  "size": 69040367,
+  "sha256": "8EF788E540BF9844923D9060E921C5C97B4A30C906F1466FFB3DCD58A790B3BD",
+  "released": "2026-12-02",
+  "notes": "가로·세로가 섞인 문서에서 세로 쪽이 밀려 잘리던 문제 수정, 잘린 가로 쪽 좌우 이동(끌기·휠 버튼·좌우 휠·Shift+휠), 가장 많은 쪽 폭으로 창 열기"
 }
