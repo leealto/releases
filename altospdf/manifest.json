@@ -1,9 +1,9 @@
 {
   "app": "altospdf",
-  "version": "1.9.4",
-  "url": "https://github.com/SKIN-CODE/releases/releases/download/altospdf-v1.9.4/altosPDF.exe",
-  "size": 69040367,
-  "sha256": "8EF788E540BF9844923D9060E921C5C97B4A30C906F1466FFB3DCD58A790B3BD",
+  "version": "1.9.5",
+  "url": "https://github.com/leealto/releases/releases/download/altospdf-v1.9.5/altosPDF.exe",
+  "size": 69040288,
+  "sha256": "FD0F09A967328D0C15E69035F96587416EB5E6C73C0CAF54BAF5C70EDEE02766",
   "released": "2026-12-02",
-  "notes": "가로·세로가 섞인 문서에서 세로 쪽이 밀려 잘리던 문제 수정, 잘린 가로 쪽 좌우 이동(끌기·휠 버튼·좌우 휠·Shift+휠), 가장 많은 쪽 폭으로 창 열기"
+  "notes": "GitHub 계정 이름 변경에 맞춰 새 판 확인 주소를 leealto로 변경(1.9.4의 가로·세로 혼재 문서 수정 포함)"
 }

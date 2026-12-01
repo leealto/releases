@@ -3,7 +3,7 @@
 altosPDF는 Windows에서 PDF를 보고 고치는 프로그램입니다.
 Windows 10/11 64비트에서 동작합니다.
 
-[최신 판 내려받기](https://github.com/SKIN-CODE/releases/releases/latest)
+[최신 판 내려받기](https://github.com/leealto/releases/releases/latest)
 
 ## 설치와 실행
 
