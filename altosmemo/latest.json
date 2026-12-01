@@ -1,13 +1,13 @@
 {
-  "version": "0.3.4",
-  "notes": "글자를 고르면 뜨는 메뉴에서 글자 색·형광펜 색을 바로 골라 칠할 수 있고, 색 견본이 메모 바탕 위 실제 모습으로 보입니다. 글자 색은 모든 기기를 새 판으로 업데이트한 뒤 써 주세요.",
-  "pub_date": "2026-11-30T16:33:18Z",
+  "version": "0.3.5",
+  "notes": "메모에 시간 알림(리마인더)을 걸 수 있습니다. 편집 창의 종 단추나 카드 메뉴 「알림 설정」에서 고르세요. PC는 앱이 켜져 있을 때 알림을 띄웁니다. 백업 되살리기와 글 파일 내보내기도 다듬었습니다.",
+  "pub_date": "2026-12-01T07:43:55Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.4/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmRrTHh1cmtoeVNiQUNhT1VEYkJHOWdHSlhUeUFDVThkamFmMTVtalY1UWRLMHFRazdJMnlVSUpCN3lBQzNYWjV4bDRodm54WUhrSThTS2h4UXNiN3dBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MDU2MzQ1CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy40CndWREsvZkwzTGdmTmhBTjlRNElyWWUrOVc0OVlqSzdZVmtVdExpRkZmb0ZDWGp6a0l4NnR1VXM1SEszTlY4bk44WWxBRG5VZDJTMGJTZjQ4WHpqTkFBPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.5/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmJzWlB1SXMxKzRYWGo1cWQ3YnpBS1MrTWRNMHZsdTZVOUJSRSt2RWx5d1c1SXhmcG9OL3RCdnJzTW5vQk9yWG9nMUNUc0JhbGFMRndMNUhRRHJGekFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTEwODk0CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy41ClRGM2h6eXcwOVg3NU5DU2VUMjZWa3ZlazFzYUZhT0wvMnNxSTJVLythUS9sZ1ZkNzNncHBnZTE3OGcwajNZYnZOMnpQOHExTmRBVS9VK1RiMjhuNUJ3PT0K"
     }
   },
-  "size": 11478528,
-  "sha256": "50C752CE78642959450E000829194306D55438A88807CBEA4A76AFE2ABB857C5"
+  "size": 11793920,
+  "sha256": "B24D79FDB4FDD94175824E14AE57F55DBEF520AB22B9B15C5294B13F612EAAA4"
 }
