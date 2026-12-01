@@ -1,13 +1,13 @@
 {
-  "version": "0.3.6",
-  "notes": "메모에 시간 알림(리마인더)을 걸 수 있습니다. 편집 창의 종 단추나 카드 메뉴 「알림 설정」에서 고르세요. PC는 앱이 켜져 있을 때 알림을 띄웁니다. 0.3.5에서 PC 앱이 켜지다 꺼지던 문제를 고쳤습니다.",
-  "pub_date": "2026-12-01T07:58:09Z",
+  "version": "0.3.7",
+  "notes": "알림 시간을 직접 고를 때 기기 기본 시계 대신 altosMEMO 시간 판(오전·오후, 시, 분)으로 고릅니다. 날짜 달력과 시간 판은 하나만 펼쳐집니다.",
+  "pub_date": "2026-12-01T14:22:14Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.6/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlpmUFFzdmo5SFZyK0l4WDY2U0dEUnp1bndncmlJWGtsWEg0WXNoRkNLSTNyMjQ2UHpPN25iRkV4V0tkZUV0VlhLNnJqcDhSczNMRzVhU25paGJPQkFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTExODU2CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy42CmJGYkZyeVhsN0JvU2IxeVhUOFpZR3B6ZnAwSERlM2xNVXpqVGsxSjVQVWNDd1c3dGhEb3Q3Tm5uMFk2d2VXWVJpcTc1aC8ybjU3alFZT3dvTjNBREJRPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.7/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlJPSGZFUVpyVHlBOE95NTBmTFhha2luYUpFVkZ5ei9senEyd0hMaGlWNzdVTEsyeGpMM3lrcTRETndjYko4YTR2SWhDZHhFcnpDZXZpMXFPZHFvcGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTM0OTAyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy43CjZMMzlUMlo5Sm1KbVU4VHZaNHFhTEtYQlhpV2hYaFZENmx0am1teVMzMk1CMFBjdFllZ0NYVVY1M0RZdmo0ZmZEMmd3VmNkOHRsV0p2SS9yNVpLSUFBPT0K"
     }
   },
   "size": 11793920,
-  "sha256": "8FEFB607FCB42CBB9A560000FFC762E558F34253CD48880052C765752BD92306"
+  "sha256": "19E072A13BBF8FEF84608EFBCBB7770914DE6887ADBDB9CB2F425E71DC208F2A"
 }
