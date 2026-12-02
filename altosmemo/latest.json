@@ -1,13 +1,13 @@
 {
-  "version": "0.3.7",
-  "notes": "알림 시간을 직접 고를 때 기기 기본 시계 대신 altosMEMO 시간 판(오전·오후, 시, 분)으로 고릅니다. 날짜 달력과 시간 판은 하나만 펼쳐집니다.",
-  "pub_date": "2026-12-01T14:22:14Z",
+  "version": "0.3.8",
+  "notes": "글자 색·형광펜 고르는 칸에서 고른 색의 테두리가 그 색으로 굵게 보입니다. 형광펜이 더 부드러운 색으로 보이고(밝은 메모는 옅은 파스텔, 어두운 메모는 바탕과 섞인 색), 앱을 켜자마자 새 판을 바로 확인하며, 탭 삭제 아이콘이 휴지통 모양이 되었습니다.",
+  "pub_date": "2026-12-02T15:53:41Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.7/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlJPSGZFUVpyVHlBOE95NTBmTFhha2luYUpFVkZ5ei9senEyd0hMaGlWNzdVTEsyeGpMM3lrcTRETndjYko4YTR2SWhDZHhFcnpDZXZpMXFPZHFvcGd3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MTM0OTAyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy43CjZMMzlUMlo5Sm1KbVU4VHZaNHFhTEtYQlhpV2hYaFZENmx0am1teVMzMk1CMFBjdFllZ0NYVVY1M0RZdmo0ZmZEMmd3VmNkOHRsV0p2SS9yNVpLSUFBPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.8/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmF2SDRJU1V4SUxjUTRaOGk0eFRpU1A2Ri9ZZThWRjUyaU5laGljOU5ReUFKeHZ5MVhwVXU2UHlZZmIrSURNQ1VMbm05VTd5VkZRNGZEY2orcm5PRlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjI2NzgyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy44CnNlS1lsMkZ3dkpnQXBkMFBzazhONDZraDlsVWFhbEtId0JxTWp3WnlIUE5UN2VTUkFIUXhmbEJid09wdW92ZHcxY2pmcFpPS1VFd3FETDNzTGxGT0NBPT0K"
     }
   },
   "size": 11793920,
-  "sha256": "19E072A13BBF8FEF84608EFBCBB7770914DE6887ADBDB9CB2F425E71DC208F2A"
+  "sha256": "41E3A38A43D7C3A6A2653C975D1ADC630B60543E253EC5D2E2BF1FA31201446B"
 }
