@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 GitHub API(릴리스 목록)와 Google 설문지(요구사항 보내기)로만 한정 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://docs.google.com; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>alto's App Downloads</title>
+<meta name="description" content="Download the latest versions of the Windows PC apps made by alto.">
+<link rel="preload" href="../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/">
+<link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/">
+</head>
+<body>
+<main>
+  <nav class="lang-switch" aria-label="언어 / Language">
+    <a href="../" hreflang="ko" lang="ko">한국어</a><a href="./" aria-current="page" hreflang="en">English</a>
+  </nav>
+  <h1>alto's App Downloads</h1>
+  <p class="intro">This is where alto's Windows PC apps are shared.<br>
+    I built these apps because I wasn't satisfied with existing commercial apps, and my basic stance is to share them non-commercially. I plan to keep them free, though I may reconsider for apps that use the cloud, such as altosMEMO, if the number of users grows.<br><br>
+
+    The icon designs, concepts, screen layouts and system designs of all these apps are my own creations. You are free to share them, but commercial use is not allowed.<br><br>
+
+    1. <b class="no">NO installation</b>: The file you download is the program itself. These apps need no installation. I personally dislike installers that leave messy leftovers behind.<br>
+    2. <b class="no">NO ads</b>: There are no ads or commercial gimmicks of any kind.<br>
+    3. <b class="no">NO data collection</b>: Nothing is collected from your system. Apps that require a sign-in collect only your email address.<br><br>
+
+    These apps are not signed with a Windows code-signing certificate (which costs money), so <span class="warn">Windows may show warnings such as "Windows protected your PC" or "Unknown publisher" when you run them.</span> In that warning, click <b class="run">"More info - Run anyway"</b> to start the app.
+    Every release is reviewed several times with the latest top AI models to make sure there are no security problems. If you run into a problem, please send feedback through the contact below or the message form.
+    I can't respond in real time, but I'll update as quickly as I can.</p>
+  <div id="apps"><p class="status">Loading the latest versions…</p></div>
+  <noscript><p class="status">This page needs JavaScript. You can download the apps directly from the <a href="https://github.com/leealto/releases/releases">GitHub releases list</a>.</p></noscript>
+
+  <h2 class="section">Contact</h2>
+  <p class="contact"><a href="mailto:devalto9@gmail.com">devalto9@gmail.com</a></p>
+
+  <section class="fb-section">
+  <h2 class="section">Send a request</h2>
+  <p class="note">You can send fixes or feature requests anonymously, without signing in. What you send is not made public.</p>
+  <div id="fb-box">
+    <p class="status" id="fb-soon">Coming soon. Until then, please use the contact above.</p>
+    <form id="fb-form" hidden>
+      <fieldset class="field" id="fb-apps">
+        <legend>Which app? <small>(you can choose more than one)</small></legend>
+        <label class="check"><input type="checkbox" name="fb-app" value="altosMEMO"> altosMEMO</label>
+        <label class="check"><input type="checkbox" name="fb-app" value="altosPDF"> altosPDF</label>
+        <label class="check"><input type="checkbox" name="fb-app" value="altosSNAP"> altosSNAP</label>
+      </fieldset>
+      <div class="field">
+        <label for="fb-body">Request</label>
+        <textarea id="fb-body" required maxlength="5000" placeholder="Describe what should be fixed or what you'd like to see. The more specific, the better."></textarea>
+      </div>
+      <div class="field">
+        <label for="fb-email">Email for a reply <small>(optional)</small></label>
+        <input type="email" id="fb-email" autocomplete="email">
+      </div>
+      <input type="text" id="fb-trap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note">Your email is used only to reply to you. It is never made public or used for anything else.</p>
+      <button type="submit" id="fb-send">Send</button>
+      <p class="status" id="fb-result" role="status"></p>
+    </form>
+  </div>
+  </section>
+</main>
+<script src="../app.js"></script>
+</body>
+</html>

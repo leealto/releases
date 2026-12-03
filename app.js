@@ -2,6 +2,12 @@
 (function () {
   "use strict";
 
+  // 한국어(index.html)와 영어(en/index.html)가 이 스크립트를 함께 씁니다. <html lang>으로 문구를 고르고,
+  // 아이콘 주소는 이 스크립트 위치를 기준으로 만들어 두 페이지 모두에서 맞게 합니다.
+  var EN = document.documentElement.lang === "en";
+  function T(ko, en) { return EN ? en : ko; }
+  var BASE = new URL(".", document.currentScript.src).href;
+
   // 앱 이름과 소개. 태그 앞부분(예: altosmemo-v0.1.0 → altosmemo)으로 찾습니다.
   // 여기 있는 앱은 릴리스가 아직 없으면 「준비 중」으로 나오고, 첫 릴리스가 올라오면 다운로드 단추로 바뀝니다.
   // hidden: true인 앱은 릴리스가 있어도 이 페이지에 보이지 않습니다(릴리스·태그는 그대로 둠).
@@ -10,11 +16,14 @@
   // icon은 앱 이름 앞에 보이는 아이콘 그림(icons/ 폴더). 각 앱 저장소의 실제 앱 아이콘에서 가져옵니다.
   var APPS = [
     { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=0.1.8",     color: "#A61237", dark: "#EE5F80",
-      desc: "Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다." },
+      desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
+                "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes.") },
     { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg",      color: "#C60080", dark: "#F45CBF",
-      desc: "설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다." },
+      desc: T("설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다.",
+                "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all.") },
     { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg", color: "#DE3163", dark: "#DE3163",
-      desc: "모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다." },
+      desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
+                "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
     { id: "altospdf-mobile", hidden: true }   // Play 스토어로 배포하므로 이 페이지에는 싣지 않음
   ];
 
@@ -34,7 +43,7 @@
     if (n.endsWith(".exe")) return "Windows";
     if (n.endsWith(".zip")) return "ZIP";
     if (n.endsWith(".dmg")) return "macOS";
-    return "파일";
+    return T("파일", "File");
   }
 
   function usable(a) {
@@ -62,11 +71,12 @@
 
   function fail() {
     box.innerHTML = "";
-    var p = el("p", "status", "최신판 목록을 지금 불러오지 못했습니다. 잠시 뒤 다시 열거나 ");
-    var a = el("a", null, "GitHub 배포 목록");
+    var p = el("p", "status", T("최신판 목록을 지금 불러오지 못했습니다. 잠시 뒤 다시 열거나 ",
+                                 "The latest versions could not be loaded right now. Please try again later, or download them directly from the "));
+    var a = el("a", null, T("GitHub 배포 목록", "GitHub releases list"));
     a.href = "https://github.com/" + REPO + "/releases";
     p.appendChild(a);
-    p.appendChild(document.createTextNode("에서 직접 받아 주세요."));
+    p.appendChild(document.createTextNode(T("에서 직접 받아 주세요.", ".")));
     box.appendChild(p);
   }
 
@@ -109,7 +119,7 @@
       var h = el("h2");
       if (info.icon) {
         var icon = el("img", "app-icon");
-        icon.src = info.icon;
+        icon.src = BASE + info.icon;
         icon.alt = "";            // 이름이 바로 옆에 있으므로 화면 읽기 프로그램에는 읽히지 않게 함
         icon.width = 40;
         icon.height = 40;
@@ -123,7 +133,7 @@
       if (info.desc) card.appendChild(el("p", null, info.desc));
       var links = el("div", "links");
       if (!it) {
-        links.appendChild(el("span", "soon", "준비 중"));
+        links.appendChild(el("span", "soon", T("준비 중", "Coming soon")));
         card.appendChild(links);
         box.appendChild(card);
         return;
@@ -137,7 +147,7 @@
       }
       files.forEach(function (a) {
         // 단추 이름은 「다운로드 (용량)」. 한 앱에 파일이 둘 이상이면 무엇인지(Windows·Android 등)를 앞에 붙입니다.
-        var label = (files.length > 1 ? kindOf(a.name) + " " : "") + "다운로드";
+        var label = (files.length > 1 ? kindOf(a.name) + " " : "") + T("다운로드", "Download");
         var link = el("a", null, label);
         link.href = a.browser_download_url;
         link.title = a.name;
@@ -147,7 +157,8 @@
         link.addEventListener("click", function () {
           msg.textContent = "";
           msg.appendChild(el("strong", null, a.name + " (" + sizeText(a.size) + ")"));
-          msg.appendChild(document.createTextNode(" 내려받기를 시작했습니다. 진행 상황은 브라우저의 다운로드 목록에서 확인하세요."));
+          msg.appendChild(document.createTextNode(T(" 내려받기를 시작했습니다. 진행 상황은 브라우저의 다운로드 목록에서 확인하세요.",
+                                                    " download started. Check your browser's download list for progress.")));
           msg.classList.add("show");
         });
         links.appendChild(link);
@@ -163,6 +174,9 @@
 
 (function () {
   "use strict";
+
+  var EN = document.documentElement.lang === "en";
+  function T(ko, en) { return EN ? en : ko; }
 
   // 요구사항 보내기: 개발자의 Google 설문지 「alto의 App에 의견 보내기」로 바로 보냅니다(서버 없음).
   // 설문지 질문을 바꾸면 entry 번호와 앱 선택지(위 체크박스 value)를 설문지와 똑같이 맞춰야 합니다.
@@ -186,27 +200,28 @@
     var apps = [].slice.call(form.querySelectorAll('input[name="fb-app"]:checked')).map(function (c) { return c.value; });
     var body = document.getElementById("fb-body").value.trim();
     var email = document.getElementById("fb-email").value.trim();
-    if (!apps.length) { result.textContent = "앱을 하나 이상 골라 주세요."; return; }
-    if (!body) { result.textContent = "요구사항을 적어 주세요."; return; }
-    if (document.getElementById("fb-trap").value) { result.textContent = "보냈습니다. 고맙습니다."; form.reset(); return; }
+    if (!apps.length) { result.textContent = T("앱을 하나 이상 골라 주세요.", "Please choose at least one app."); return; }
+    if (!body) { result.textContent = T("요구사항을 적어 주세요.", "Please write your request."); return; }
+    if (document.getElementById("fb-trap").value) { result.textContent = T("보냈습니다. 고맙습니다.", "Sent. Thank you."); form.reset(); return; }
 
     var data = new URLSearchParams();
     apps.forEach(function (a) { data.append(FORM.app, a); });
     data.append(FORM.body, email ? body + "\n\n[답장 받을 이메일] " + email : body);
 
     send.disabled = true;
-    result.textContent = "보내는 중입니다…";
+    result.textContent = T("보내는 중입니다…", "Sending…");
     fetch(FORM.action, { method: "POST", mode: "no-cors", body: data })
       .then(function () {
-        result.textContent = "보냈습니다. 고맙습니다.";
+        result.textContent = T("보냈습니다. 고맙습니다.", "Sent. Thank you.");
         form.reset();
       })
       .catch(function () {
-        result.textContent = "보내지 못했습니다. 잠시 뒤 다시 시도하거나 위 연락처로 보내 주세요.";
+        result.textContent = T("보내지 못했습니다. 잠시 뒤 다시 시도하거나 위 연락처로 보내 주세요.",
+                               "Could not send. Please try again later or use the contact above.");
         if (FORM.view) {
           var a = document.createElement("a");
           a.href = FORM.view; a.target = "_blank"; a.rel = "noopener";
-          a.textContent = " 설문지에서 직접 보내기";
+          a.textContent = T(" 설문지에서 직접 보내기", " Send it from the form directly");
           result.appendChild(a);
         }
       })

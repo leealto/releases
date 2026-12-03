@@ -1,0 +1,140 @@
+/* alto의 앱 다운로드: 한국어(index.html)·영어(en/index.html) 공용 스타일 */
+/* 글꼴: 제목은 Paperlogy, 나머지는 Pretendard (둘 다 SIL OFL 1.1, fonts/ 폴더의 LICENSE 참고) */
+@font-face { font-family: "Paperlogy"; src: url("fonts/Paperlogy-7Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Paperlogy"; src: url("fonts/Paperlogy-8ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Pretendard"; src: url("fonts/Pretendard-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+:root {
+  --bg: #f7f7f5;
+  --card: #ffffff;
+  --text: #1f2328;
+  --muted: #656d76;
+  --line: #e3e3df;
+  --accent: #2f6fde;
+  --accent-text: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181b;
+    --card: #1f2226;
+    --text: #e6e8eb;
+    --muted: #9aa3ad;
+    --line: #30343a;
+    --accent: #5b93f0;
+    --accent-text: #0e1116;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Pretendard", sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+}
+main { max-width: 720px; margin: 0 auto; padding: 48px 16px 64px; }
+h1, h2 { font-family: "Paperlogy", "Pretendard", sans-serif; }
+h1 { font-size: 1.8rem; font-weight: 800; margin: 0 0 8px; }
+h2 { font-weight: 700; }
+.intro { color: var(--muted); margin: 0 0 32px; }
+.app {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 16px;
+}
+.app h2 { font-size: 1.2rem; margin: 0; color: var(--app-color, var(--text)); display: flex; align-items: center; flex-wrap: wrap; }
+/* 앱 아이콘: 흰 바탕 상자에 고유색 그림만 두고, 세 아이콘 모두 그림 테두리에 맞춰 잘라 상자 여백을 같게 함 */
+.app h2 .app-icon { width: 40px; height: 40px; flex-shrink: 0; box-sizing: border-box; padding: 6px;
+                    background: #ffffff; border: 1px solid var(--line); border-radius: 10px; margin-right: 12px; }
+@media (prefers-color-scheme: dark) {
+  .app h2 { color: var(--app-color-dark, var(--app-color, var(--text))); }
+}
+.app h2 .ver { font-family: "Pretendard", sans-serif; font-size: 0.9rem; font-weight: 400; color: var(--muted); margin-left: 6px; }
+.app p { margin: 4px 0 14px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 8px; }
+.links a, .links .soon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 200px;          /* 모든 앱의 단추 크기를 똑같이 맞춤 */
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.links a {
+  background: var(--accent);
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.links a small { font-weight: 400; opacity: 0.85; }
+.links a:hover { filter: brightness(1.08); }
+.dl-msg { display: none; margin: 12px 0 0; padding: 10px 12px; border-radius: 8px;
+          background: var(--bg); border: 1px solid var(--line); font-size: 0.92rem; color: var(--text); }
+.dl-msg.show { display: block; }
+.dl-msg strong { font-weight: 600; }
+.links .soon {
+  border: 1px dashed var(--line);
+  color: var(--muted);
+}
+  .status { color: var(--muted); }
+.status a { color: var(--accent); }
+h2.section { font-size: 1.2rem; margin: 40px 0 8px; }
+/* 요구사항 보내기: 얇고 흐린 둥근 테두리로 묶는다(바탕은 비움) */
+.fb-section { margin: 40px 0 0; padding: 20px 22px 22px; border: 1px solid var(--line); border-radius: 12px; }
+.fb-section h2.section { margin-top: 0; }
+.contact a, .note a { color: var(--accent); }
+.note { color: var(--muted); margin: 0 0 16px; font-size: 0.95rem; }
+form .field { margin-bottom: 14px; }
+form label { display: block; font-weight: 600; margin-bottom: 6px; }
+form label small { font-weight: 400; color: var(--muted); }
+form select, form textarea, form input[type=email] {
+  width: 100%;
+  font: inherit;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 11px;
+}
+form textarea { min-height: 140px; resize: vertical; }
+form fieldset { border: 0; padding: 0; }
+form legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
+form legend small { font-weight: 400; color: var(--muted); }
+form label.check { display: inline-flex; align-items: center; gap: 6px; font-weight: 400; margin: 0 16px 4px 0; }
+form button {
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 18px;
+  cursor: pointer;
+}
+form button:disabled { opacity: 0.6; cursor: default; }
+.trap { position: absolute; left: -9999px; }
+#fb-result { margin-top: 12px; }
+/* 소개 글 강조: NO 3가지는 흰색 볼드(밝은 화면에서는 흰색이 안 보여 진한 글자색), 경고 문장은 붉은색 밑줄, 「추가정보 - 실행」은 시안색 볼드 */
+.intro .no { font-weight: 700; color: #111316; }
+.intro .warn { color: #dc2626; text-decoration: underline; text-underline-offset: 3px; }
+.intro .run { font-weight: 700; color: #0e7490; }
+@media (prefers-color-scheme: dark) {
+  .intro .no { color: #ffffff; }
+  .intro .warn { color: #f87171; }
+  .intro .run { color: #22d3ee; }
+}
+
+/* 한영 전환: 오른쪽 위의 알약 단추. 지금 보고 있는 언어는 채워서 표시 */
+main { position: relative; }
+.lang-switch { position: absolute; top: 12px; right: 16px; display: inline-flex;
+               border: 1px solid var(--line); border-radius: 999px; overflow: hidden;
+               background: var(--card); font-size: 0.88rem; font-weight: 600; }
+.lang-switch a { padding: 4px 12px; color: var(--muted); text-decoration: none; }
+.lang-switch a:hover { color: var(--text); }
+.lang-switch a[aria-current="page"] { background: var(--accent); color: var(--accent-text); }

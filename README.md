@@ -6,6 +6,7 @@ PC용 버전은 설치 없이 다운로드하고 실행하면 바로 실행되�
 
 ## 다운로드 페이지
 
-- [alto의 앱 다운로드](https://skin-code.github.io/releases/)
+- [alto의 앱 다운로드](https://leealto.github.io/releases/) · [English](https://leealto.github.io/releases/en/)
+- 한국어(`index.html`)와 영어(`en/index.html`)는 스타일(`style.css`)과 스크립트(`app.js`)를 함께 씁니다. 앱 소개나 문구를 바꾸면 두 언어를 함께 고칩니다(`app.js`의 문구는 `T("한국어", "English")`).
 
 - 앱별 최신판을 내려받고, 로그인 없이 익명으로 요구사항을 보낼 수 있습니다.
