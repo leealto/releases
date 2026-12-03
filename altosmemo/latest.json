@@ -1,13 +1,13 @@
 {
-  "version": "0.3.8",
-  "notes": "글자 색·형광펜 고르는 칸에서 고른 색의 테두리가 그 색으로 굵게 보입니다. 형광펜이 더 부드러운 색으로 보이고(밝은 메모는 옅은 파스텔, 어두운 메모는 바탕과 섞인 색), 앱을 켜자마자 새 판을 바로 확인하며, 탭 삭제 아이콘이 휴지통 모양이 되었습니다.",
-  "pub_date": "2026-12-02T15:53:41Z",
+  "version": "0.3.9",
+  "notes": "정렬을 탭마다 고릅니다(탭 편집의 「정렬 방법」, 지금까지 고른 정렬은 그대로 이어짐). 고정한 메모에 정렬을 적용하지 않으면 이름순으로 놓이고, 탭 편집 화면을 다듬었으며, 메모를 열면 메모 처음이 보입니다.",
+  "pub_date": "2026-12-03T14:37:21Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.8/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmF2SDRJU1V4SUxjUTRaOGk0eFRpU1A2Ri9ZZThWRjUyaU5laGljOU5ReUFKeHZ5MVhwVXU2UHlZZmIrSURNQ1VMbm05VTd5VkZRNGZEY2orcm5PRlFRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MjI2NzgyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy44CnNlS1lsMkZ3dkpnQXBkMFBzazhONDZraDlsVWFhbEtId0JxTWp3WnlIUE5UN2VTUkFIUXhmbEJid09wdW92ZHcxY2pmcFpPS1VFd3FETDNzTGxGT0NBPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.9/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlZnRngyc3crcmJ1a3RSVDh5Qk1STmRSbUtUem5TVEhPQ1F4TTV6OE5WSkpFTDZlVkpyWTliZ1BydkczMDRFRzh0WGJubTM5OXZUOCtrQ3B0Ti9JUUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA4NTMyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy45CkZTaVRzUUl5enVmWDN1aFRTbG9aVWpqck1WcHBrZmZQNHQyU2J5bkVqNHhEaDVMMGQrSXU4U2tMcmF3QWJvN0ZPYmd1OXRlZ1JEMHkrNGM5UGl1L0RRPT0K"
     }
   },
   "size": 11793920,
-  "sha256": "41E3A38A43D7C3A6A2653C975D1ADC630B60543E253EC5D2E2BF1FA31201446B"
+  "sha256": "9DF709FCBFD62DDA5D5581DA01EDAEA6E2699D07C29F6B64BF6BF1A5DE54EA3A"
 }
