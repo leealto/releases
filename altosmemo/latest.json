@@ -1,13 +1,13 @@
 {
-  "version": "0.3.9",
-  "notes": "정렬을 탭마다 고릅니다(탭 편집의 「정렬 방법」, 지금까지 고른 정렬은 그대로 이어짐). 고정한 메모에 정렬을 적용하지 않으면 이름순으로 놓이고, 탭 편집 화면을 다듬었으며, 메모를 열면 메모 처음이 보입니다.",
-  "pub_date": "2026-12-03T14:37:21Z",
+  "version": "0.3.10",
+  "notes": "관련 있는 메모가 많아도 메모 내용이 먼저 보이도록, 관련 있는 메모를 메모 맨 아래(끝까지 내리면 보이는 자리)로 옮겼습니다.",
+  "pub_date": "2026-12-10T09:07:13Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.9/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlZnRngyc3crcmJ1a3RSVDh5Qk1STmRSbUtUem5TVEhPQ1F4TTV6OE5WSkpFTDZlVkpyWTliZ1BydkczMDRFRzh0WGJubTM5OXZUOCtrQ3B0Ti9JUUFvPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2MzA4NTMyCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy45CkZTaVRzUUl5enVmWDN1aFRTbG9aVWpqck1WcHBrZmZQNHQyU2J5bkVqNHhEaDVMMGQrSXU4U2tMcmF3QWJvN0ZPYmd1OXRlZ1JEMHkrNGM5UGl1L0RRPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.10/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlkzeEtRMHE2RXY3aVhaMXhlSUdyd05LRGx2dW9MREhPa3hxbktkOFFtRG1EK2tydFdWY2haTGZQZ25FelhoSzlvZUZwRkxGSC9kd29OcERKS3VwSFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODkzNjIwCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xMApqM013WERGdlJNZWdpTXFiRlpuNC9Ba1pPNVU2ai8rQ2RLUEhuUHlmWXNGYlpsbGx4TEdRbG1zaTd4cU1uVzBsc0dnSVRSaHVzWE81anRrOHRzME5DQT09Cg=="
     }
   },
   "size": 11793920,
-  "sha256": "9DF709FCBFD62DDA5D5581DA01EDAEA6E2699D07C29F6B64BF6BF1A5DE54EA3A"
+  "sha256": "8C2DB291587FCA1A216AAD419613812096CB66EDE2BEE6FE455C30F3C587D49C"
 }
