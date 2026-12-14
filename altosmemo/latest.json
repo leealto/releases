@@ -1,13 +1,13 @@
 {
-  "version": "0.3.10",
-  "notes": "관련 있는 메모가 많아도 메모 내용이 먼저 보이도록, 관련 있는 메모를 메모 맨 아래(끝까지 내리면 보이는 자리)로 옮겼습니다.",
-  "pub_date": "2026-12-10T09:07:13Z",
+  "version": "0.3.12",
+  "notes": "메모 단추와 메뉴를 쓰기 쉽게 정리했습니다. PC에서도 메모를 다른 앱으로 공유할 수 있고, 본문의 웹 주소를 누르면 브라우저로 열립니다. 단추 이름도 더 빨리 보입니다.",
+  "pub_date": "2026-12-14T13:36:31Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.10/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlkzeEtRMHE2RXY3aVhaMXhlSUdyd05LRGx2dW9MREhPa3hxbktkOFFtRG1EK2tydFdWY2haTGZQZ25FelhoSzlvZUZwRkxGSC9kd29OcERKS3VwSFFBPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk2ODkzNjIwCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xMApqM013WERGdlJNZWdpTXFiRlpuNC9Ba1pPNVU2ai8rQ2RLUEhuUHlmWXNGYlpsbGx4TEdRbG1zaTd4cU1uVzBsc0dnSVRSaHVzWE81anRrOHRzME5DQT09Cg=="
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.12/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlM4STArUmg2ZEh6VVFOWDBhcGNNM082OVhsSHVTVzcwOThtWUtXVmlobGJWRlBhTTI3VnZUY0FQOVVlNDZDeDVxYUFESnBFbFptejYraE13dkVNUndJPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjU1MzY1CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xMgpoVTJhZHlvWTU0OXJqMmxPWWdqSVE0UUhiS0x2YUlGWXNqUHl2cVFMS0piY0lRcDNlTExRN0ZVMFlnMjYxOFdTTkhxc296bktlV2NJSXdnbHUwUlREZz09Cg=="
     }
   },
-  "size": 11793920,
-  "sha256": "8C2DB291587FCA1A216AAD419613812096CB66EDE2BEE6FE455C30F3C587D49C"
+  "size": 11823104,
+  "sha256": "65903FF72E95CEF397A992DDE7D3AF8046AC818348B9254BF5F8A76E468C2393"
 }
