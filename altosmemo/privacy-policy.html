@@ -21,13 +21,13 @@
 <main>
 <section lang="ko">
   <h1>altosMEMO 개인정보처리방침</h1>
-  <p class="meta">시행일: 2026년 11월 25일 · 대상 앱: altosMEMO (Windows, Android 패키지 com.leealto.altosmemo)</p>
+  <p class="meta">시행일: 2026년 12월 14일 · 대상 앱: altosMEMO (Windows, Android 패키지 com.leealto.altosmemo)</p>
 
   <h2>1. 수집하는 정보</h2>
   <p>altosMEMO는 PC와 휴대폰에서 같은 메모를 쓰도록 동기화하는 메모앱입니다. 이를 위해 다음 정보를 저장합니다.</p>
   <ul>
     <li>계정 정보: 로그인에 쓰는 이메일 주소와 계정 식별 번호. 구글 계정으로 로그인하면 구글이 알려 주는 이메일 주소·이름·프로필 사진 주소가 함께 저장될 수 있습니다. 비밀번호는 Google Firebase Authentication이 관리하며 altosMEMO는 비밀번호를 받아 보관하지 않습니다.</li>
-    <li>사용자가 쓴 내용: 메모의 제목과 본문, 연결 단어, 탭, 휴지통에 넣은 메모(30일 보관), 메모마다 최근 20개의 이전 버전.</li>
+    <li>사용자가 쓴 내용: 메모의 제목과 본문, 연결 단어, 탭, 휴지통에 넣은 메모(30일 보관), 메모에 건 알림의 시각과 반복 설정, 메모마다 최근 20개의 이전 버전.</li>
     <li>앱 설정: 화면 언어·테마·글꼴·정렬 같은 설정과 PC 스티키 메모 창의 위치.</li>
     <li>잠금 정보: 앱 비밀번호와 메모 잠금 비밀번호는 저장하지 않습니다. 비밀번호가 맞는지 확인하는 값과, 비밀번호로 감싼 암호화 키만 저장합니다.</li>
   </ul>
@@ -49,24 +49,40 @@
   <h2>4. 기기 안에만 두는 정보</h2>
   <ul>
     <li>빠르게 열고 인터넷이 끊겨도 쓸 수 있도록 메모 사본을 기기 안에 보관합니다. 로그아웃하면 지워집니다.</li>
-    <li>「이 PC만 적용」·「이 폰만 적용」으로 고른 설정은 그 기기에만 저장합니다.</li>
-    <li>Android에서 「폰 화면 잠금으로 잠긴 메모 열기」를 켜면, 메모 암호화 키를 Android Keystore로 감싼 값을 그 폰 안에만 저장합니다. 서버로 보내지 않습니다.</li>
+    <li>「이 기기만 적용」을 켜고 고른 설정은 그 기기에만 저장합니다.</li>
+    <li>메모에 알림을 걸면 각 기기가 정한 시각에 스스로 알림을 띄웁니다. Android에서는 이를 위해 메모 제목·탭 이름과 알림 시각을 그 기기 안에 예약해 둡니다. 알림을 보내려고 다른 서버를 거치지 않습니다.</li>
+    <li>Android에서 「화면 잠금으로 열기」를 켜면, 메모 암호화 키를 Android Keystore로 감싼 값을 그 기기 안에만 저장합니다. 서버로 보내지 않습니다.</li>
     <li>Android 앱은 기기 백업과 기기 이전에서 앱 데이터를 빼도록 설정되어 있습니다.</li>
   </ul>
 
   <h2>5. 권한</h2>
-  <p>Android 앱은 인터넷 권한만 씁니다(동기화). 「보내기」와 「메모 내보내기」는 사용자가 누를 때만 Android 공유 창이나 저장 창으로 진행되며, 받을 앱이나 저장 위치는 사용자가 고릅니다.</p>
+  <p>Android 앱은 아래 권한만 씁니다. 위치·연락처·카메라·마이크·사진 권한은 쓰지 않습니다.</p>
+  <ul>
+    <li>인터넷, 네트워크 상태 확인: 로그인과 메모 동기화</li>
+    <li>알림: 메모에 건 알림을 보여 줄 때 씁니다. 처음 알림을 걸 때 허용할지 묻습니다.</li>
+    <li>알람 및 리마인더: 정한 시각에 맞춰 알림을 띄울 때 씁니다. 허용하지 않으면 알림이 몇 분 늦을 수 있습니다.</li>
+    <li>기기를 켤 때 실행, 절전 중 깨우기: 기기를 다시 켠 뒤에도 걸어 둔 알림을 되살리고 제때 띄웁니다.</li>
+    <li>생체 인증(지문 등): 「화면 잠금으로 열기」를 켰을 때만 씁니다. 확인은 Android가 하며, 앱은 지문이나 얼굴 정보를 받지 않습니다.</li>
+  </ul>
+  <p>알림과 「알람 및 리마인더」는 기기 설정에서 언제든지 끌 수 있습니다.</p>
 
-  <h2>6. 보관 기간과 계정 삭제</h2>
+  <h2>6. 공유·내보내기·링크</h2>
+  <ul>
+    <li>「공유」는 사용자가 누를 때만 Android나 Windows의 공유 창을 엽니다. 메모의 제목과 본문을 사용자가 고른 앱에 넘기며, 그 뒤의 처리는 그 앱의 방침을 따릅니다.</li>
+    <li>「메모 내보내기」는 사용자가 누를 때만 사용자가 고른 위치에 파일을 저장합니다.</li>
+    <li>메모 안의 웹 주소는 사용자가 누를 때만 기기의 기본 브라우저로 엽니다. 열린 사이트에는 그 사이트의 방침이 적용됩니다.</li>
+  </ul>
+
+  <h2>7. 보관 기간과 계정 삭제</h2>
   <p>정보는 사용자가 지우거나 계정을 삭제할 때까지 보관합니다. 앱의 <b>설정 → 계정 → 회원 탈퇴</b>에서 계정과 모든 메모(잠긴 메모, 휴지통, 버전 기록, 탭, 설정 포함)를 바로 지울 수 있습니다. 앱을 쓸 수 없으면 아래 문의 주소로 요청할 수 있습니다. 자세한 방법은 <a href="delete-account.html">계정 삭제 안내</a>에 있습니다. 지운 데이터는 매일 백업에서 최대 98일 뒤에 완전히 사라집니다.</p>
 
-  <h2>7. 아동</h2>
+  <h2>8. 아동</h2>
   <p>altosMEMO는 아동을 대상으로 하지 않습니다.</p>
 
-  <h2>8. 변경</h2>
+  <h2>9. 변경</h2>
   <p>이 방침이 바뀌면 이 페이지에 새 시행일과 함께 게시합니다.</p>
 
-  <h2>9. 문의</h2>
+  <h2>10. 문의</h2>
   <p>leealto · devalto9@gmail.com</p>
 </section>
 
@@ -74,13 +90,13 @@
 
 <section lang="en">
   <h1>altosMEMO Privacy Policy</h1>
-  <p class="meta">Effective: November 25, 2026 · App: altosMEMO (Windows, Android package com.leealto.altosmemo)</p>
+  <p class="meta">Effective: December 14, 2026 · App: altosMEMO (Windows, Android package com.leealto.altosmemo)</p>
 
   <h2>1. Information we collect</h2>
   <p>altosMEMO is a notes app that keeps the same notes in sync between your PC and phone. To do this it stores:</p>
   <ul>
     <li>Account information: the email address you sign in with and an account ID. If you sign in with Google, the email address, name and profile photo URL provided by Google may also be stored. Passwords are handled by Google Firebase Authentication; altosMEMO never receives or keeps your account password.</li>
-    <li>Your content: note titles and bodies, linked words, tabs, notes in the trash (kept for 30 days), and the last 20 earlier versions of each note.</li>
+    <li>Your content: note titles and bodies, linked words, tabs, notes in the trash (kept for 30 days), the time and repeat setting of note reminders, and the last 20 earlier versions of each note.</li>
     <li>App settings: language, theme, fonts, sorting and similar settings, and the positions of PC sticky-note windows.</li>
     <li>Lock information: the app password and note-lock password are never stored. Only a value used to check the password and an encryption key wrapped with the password are stored.</li>
   </ul>
@@ -102,24 +118,40 @@
   <h2>4. Information kept only on your device</h2>
   <ul>
     <li>A copy of your notes is kept on the device so the app opens quickly and works offline. It is removed when you sign out.</li>
-    <li>Settings set with “This PC only” or “This phone only” are stored only on that device.</li>
-    <li>On Android, if you turn on opening locked notes with the phone's screen lock, the note encryption key is wrapped with Android Keystore and stored only on that phone. It is never sent to the server.</li>
+    <li>Settings chosen with “This device only” turned on are stored only on that device.</li>
+    <li>If you set a reminder on a note, each device shows it by itself at the chosen time. On Android, the note title, tab name and reminder time are scheduled on that device for this purpose. No other server is used to deliver reminders.</li>
+    <li>On Android, if you turn on “Open with screen lock”, the note encryption key is wrapped with Android Keystore and stored only on that device. It is never sent to the server.</li>
     <li>The Android app excludes its data from device backup and device transfer.</li>
   </ul>
 
   <h2>5. Permissions</h2>
-  <p>The Android app uses only the internet permission (for sync). “Share” and “Export notes” happen only when you tap them, through Android's share or save screens, and you choose the receiving app or save location.</p>
+  <p>The Android app uses only the permissions below. It does not use location, contacts, camera, microphone or photo permissions.</p>
+  <ul>
+    <li>Internet and network state: signing in and syncing notes.</li>
+    <li>Notifications: showing the reminders you set. The app asks the first time you set a reminder.</li>
+    <li>Alarms &amp; reminders: showing reminders at the exact time. Without it, reminders may be a few minutes late.</li>
+    <li>Run at startup and prevent sleep: restoring your reminders after the device restarts and showing them on time.</li>
+    <li>Biometrics (such as fingerprint): used only if you turn on “Open with screen lock”. Android does the check; the app never receives your fingerprint or face data.</li>
+  </ul>
+  <p>You can turn off notifications and “Alarms &amp; reminders” at any time in your device settings.</p>
 
-  <h2>6. Retention and account deletion</h2>
+  <h2>6. Sharing, exporting and links</h2>
+  <ul>
+    <li>“Share” opens the Android or Windows share screen only when you choose it. The note's title and body are passed to the app you pick, and that app's own policy applies from then on.</li>
+    <li>“Export notes” saves a file only when you choose it, to the location you pick.</li>
+    <li>Web addresses in a note open in your device's default browser only when you click or tap them. The policy of the site you open applies there.</li>
+  </ul>
+
+  <h2>7. Retention and account deletion</h2>
   <p>Information is kept until you delete it or delete your account. In the app, <b>Settings → Account → Delete account</b> immediately deletes your account and all notes (including locked notes, trash, version history, tabs and settings). If you cannot use the app, you can request deletion at the contact address below. See <a href="delete-account.html">How to delete your account</a> for details. Deleted data disappears completely from the daily backups within 98 days.</p>
 
-  <h2>7. Children</h2>
+  <h2>8. Children</h2>
   <p>altosMEMO is not directed at children.</p>
 
-  <h2>8. Changes</h2>
+  <h2>9. Changes</h2>
   <p>If this policy changes, the new version will be posted on this page with a new effective date.</p>
 
-  <h2>9. Contact</h2>
+  <h2>10. Contact</h2>
   <p>leealto · devalto9@gmail.com</p>
 </section>
 </main>
