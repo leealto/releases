@@ -1,13 +1,13 @@
 {
-  "version": "0.3.13",
-  "notes": "「관련 있는 메모」에서 원하지 않는 메모를 하나만 뺄 수 있고, 그 단어가 나온 문장도 함께 보입니다. 설정과 로그인 화면에서 개인정보 처리방침을 열 수 있습니다.",
-  "pub_date": "2026-12-14T14:46:10Z",
+  "version": "0.3.14",
+  "notes": "설정 「휴대폰에 설치」가 Google Play 스토어 페이지로 바뀌었습니다. 이제 누구나 QR 코드를 찍어 폰 앱을 설치할 수 있습니다.",
+  "pub_date": "2026-12-15T13:45:19Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.13/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlZ3VXcyMFB3OXRnZ3MwaGRBYlNKcUd4QTNFTWxKMlVDd1F3cEFOdkVTYk9aMTFWcDNpT09KQXVSK0F6MjN2Ym15ZUw0SnVrQ0t6dUlsRkhqRE9WWlFZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MjU5NTU4CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xMwpubjZVSWIwTWNZODZ0eXJKVjZ6aVF2MlVRUThVbTdmTDJQdjREYmVIa2VtU0xlSzB6SUNrcm5PdzBOZlllblZIdFBkMk1wcTFOcmQzR05pQklLNXBCQT09Cg=="
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.14/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWld3MnBEampLSDNuZFVFaVpsaU5wWmo3ZG9hWTBJTk1kWTVFb2NyRmdQRVBxSmFKc212V09FcGJqK2hvWVRDclFWRnJwRXlweTJvRjJ1QU1qV1VSQkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyMjkwCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xNAo5L2J5b0N6UGZlQng1Zk1QeXNnMlJBNDQ5TnFkbnk4eGFkbkw1MmNGQ3dkMVlWeEpGSkxCZ3N0bXc2NzJMaGJsdHZ3K2dRaWJVL2RLMWxvTUVPZ3VBZz09Cg=="
     }
   },
   "size": 11823104,
-  "sha256": "C998AF5277A04B91A952C0683DD938E75553DE0C8CB3212F95B23E13AD225355"
+  "sha256": "64CA4F13358869863051067E431DAA64281F8AAE3342BDD660C6E35762582DD5"
 }
