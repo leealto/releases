@@ -1,13 +1,13 @@
 {
-  "version": "0.3.14",
-  "notes": "설정 「휴대폰에 설치」가 Google Play 스토어 페이지로 바뀌었습니다. 이제 누구나 QR 코드를 찍어 폰 앱을 설치할 수 있습니다.",
-  "pub_date": "2026-12-15T13:45:19Z",
+  "version": "0.3.15",
+  "notes": "앱이 더 빨리 열리고, 마지막으로 보던 탭과 메모가 그대로 다시 열립니다. 불러오는 중 표시도 더했습니다.",
+  "pub_date": "2026-12-15T15:38:13Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.14/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWld3MnBEampLSDNuZFVFaVpsaU5wWmo3ZG9hWTBJTk1kWTVFb2NyRmdQRVBxSmFKc212V09FcGJqK2hvWVRDclFWRnJwRXlweTJvRjJ1QU1qV1VSQkFVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQyMjkwCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xNAo5L2J5b0N6UGZlQng1Zk1QeXNnMlJBNDQ5TnFkbnk4eGFkbkw1MmNGQ3dkMVlWeEpGSkxCZ3N0bXc2NzJMaGJsdHZ3K2dRaWJVL2RLMWxvTUVPZ3VBZz09Cg=="
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.15/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmFkT1MzZ25OYjk0aXhlUkVZeVJmSk12SU5zMlRZWkt1dXlZaldxQ0c2NXhwV0t2RjdsamthZy9nQkVjQm9lMnVnWTNQMzU0Qm5vZ1RpQXp0MVcrL2drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ5MDE3CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xNQpMVC8wQnNXSjJiKzVCeXBqTDRmNDczS1FXcFVOTTVBWWtocFlia1QwOXZwMHpJNmF2eHg2TlMreGdVS3IzZUYvVVFtelpSL2VKKzdQeVJ1a1YyYmpBUT09Cg=="
     }
   },
-  "size": 11823104,
-  "sha256": "64CA4F13358869863051067E431DAA64281F8AAE3342BDD660C6E35762582DD5"
+  "size": 11827200,
+  "sha256": "1683649B5E2325E5630BCE064D36CF2FEF4473C68A33679FA8A06D5597946CB6"
 }
