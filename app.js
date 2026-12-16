@@ -17,10 +17,16 @@
   var APPS = [
     { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=0.1.8",     color: "#A61237", dark: "#EE5F80",
       desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
-                "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes.") },
+                "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes."),
+      mobile: { play: "com.leealto.altosmemo", search: "altosMEMO",
+        desc: T("Android 휴대폰용 altosMEMO입니다. PC 버전과 같은 계정(구글 또는 이메일)으로 로그인하면 PC와 폰의 메모가 바로 동기화됩니다. 메모 제목이나 연결 단어로 메모끼리 이어지고, 비밀번호로 잠근 메모는 지문이나 화면 잠금으로 열 수 있습니다. 광고는 없습니다.",
+                "altosMEMO for Android phones. Sign in with the same account as the PC version (Google or email) and your memos sync between your PC and phone right away. Memos link to each other by title or linked words, and you can open password-locked memos with your fingerprint or screen lock. No ads.") } },
     { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg",      color: "#C60080", dark: "#F45CBF",
       desc: T("설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다.",
-                "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all.") },
+                "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all."),
+      mobile: { play: "com.leealto.altospdf", search: "altosPDF",
+        desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
+                "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
     { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg", color: "#DE3163", dark: "#DE3163",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
@@ -69,6 +75,83 @@
     return e;
   }
 
+  // 모바일 버전: PC 다운로드 단추 옆의 「모바일 버전 다운로드」 펼침 단추와, 펼치면 가는 선 아래에 나오는 칸.
+  // 칸에는 모바일 소개, Play 스토어 QR 코드(qr/ 폴더의 SVG), 검색 안내, 「Google Play에서 열기」 단추가 들어갑니다.
+  // 휴대폰처럼 좁은 화면에서는 style.css가 순서를 바꿔 「Google Play에서 열기」를 먼저, QR 코드는 작게 보여 줍니다.
+  // 스토어 주소는 Google Play 앱 ID로만 만듭니다.
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function icon(paths, fill) {
+    var s = document.createElementNS(SVG_NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24");
+    s.setAttribute("aria-hidden", "true");
+    if (fill) s.setAttribute("class", "fill");
+    paths.forEach(function (d) {
+      var p = document.createElementNS(SVG_NS, "path");
+      p.setAttribute("d", d);
+      s.appendChild(p);
+    });
+    return s;
+  }
+  var ICON_DOWN = ["M12 4v11", "M7 10l5 5 5-5", "M5 20h14"];
+  var ICON_PHONE = ["M8.5 2.5h7a2.5 2.5 0 0 1 2.5 2.5v14a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19V5a2.5 2.5 0 0 1 2.5-2.5z", "M11 18.5h2"];
+  var ICON_CHEVRON = ["M6 9l6 6 6-6"];
+  var ICON_PLAY = ["M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"];
+
+  function mobileToggle(id) {
+    var b = el("button", "btn-sub");
+    b.type = "button";
+    b.setAttribute("aria-expanded", "false");
+    b.setAttribute("aria-controls", "mobile-" + id);
+    b.appendChild(icon(ICON_PHONE));
+    b.appendChild(document.createTextNode(T("모바일 버전 다운로드", "Mobile version")));
+    var chev = icon(ICON_CHEVRON);
+    chev.classList.add("chev");
+    b.appendChild(chev);
+    return b;
+  }
+
+  function mobilePanel(info) {
+    var m = info.mobile;
+    var panel = el("div", "mobile");
+    panel.id = "mobile-" + info.id;
+    panel.hidden = true;
+    var text = el("div", "m-text");
+    text.appendChild(el("div", "m-label", "ANDROID · GOOGLE PLAY"));
+    text.appendChild(el("p", "m-desc", m.desc));
+    var search = el("p", "m-search");
+    search.appendChild(el("span", "wide-only", T("휴대폰 카메라로 오른쪽 QR 코드를 비추면 Play 스토어가 열립니다. ",
+                                                 "Point your phone's camera at the QR code to open the Play Store. ")));
+    search.appendChild(document.createTextNode(T("Play 스토어에서 ", "You can also search for ")));
+    search.appendChild(el("b", "term", m.search));
+    search.appendChild(document.createTextNode(T("를 검색해도 됩니다.", " in the Play Store.")));
+    text.appendChild(search);
+    var actions = el("div", "m-actions");
+    var a = el("a", "play-link");
+    a.href = "https://play.google.com/store/apps/details?id=" + encodeURIComponent(m.play);
+    a.target = "_blank";
+    a.rel = "noopener";
+    a.appendChild(icon(ICON_PLAY, true));
+    a.appendChild(document.createTextNode(T("Google Play에서 열기", "Open in Google Play")));
+    actions.appendChild(a);
+    actions.appendChild(el("span", "m-note", T("Android 전용입니다. 아이폰용은 아직 없습니다.", "Android only. There is no iPhone version yet.")));
+    text.appendChild(actions);
+    panel.appendChild(text);
+    var fig = el("figure", "qr");
+    var img = el("img");
+    img.src = BASE + "qr/" + info.id + "-play.svg";
+    img.alt = T(info.name + " Google Play 스토어 주소 QR 코드", "QR code for " + info.name + " on Google Play");
+    img.width = 152;
+    img.height = 152;
+    fig.appendChild(img);
+    var cap = el("figcaption");
+    cap.appendChild(el("span", "wide-only", T("카메라로 비춰 보세요", "Scan with your camera")));
+    cap.appendChild(el("span", "narrow-only", T("다른 휴대폰에 설치하려면 그 휴대폰 카메라로 이 QR 코드를 비추세요. Android 전용이며 아이폰용은 아직 없습니다.",
+                                                "To install on another phone, scan this QR code with that phone's camera. Android only; no iPhone version yet.")));
+    fig.appendChild(cap);
+    panel.appendChild(fig);
+    return panel;
+  }
+
   function fail() {
     box.innerHTML = "";
     var p = el("p", "status", T("최신판 목록을 지금 불러오지 못했습니다. 잠시 뒤 다시 열거나 ",
@@ -113,45 +196,58 @@
     if (!ids.length) { fail(); return; }
 
     ids.forEach(function (id) {
-      var info = APPS.filter(function (a) { return a.id === id; })[0] || { name: id, desc: "" };
+      var info = APPS.filter(function (a) { return a.id === id; })[0] || { id: id, name: id, desc: "" };
       var it = latest[id];
-      var card = el("section", "app");
-      var h = el("h2");
-      if (info.icon) {
-        var icon = el("img", "app-icon");
-        icon.src = BASE + info.icon;
-        icon.alt = "";            // 이름이 바로 옆에 있으므로 화면 읽기 프로그램에는 읽히지 않게 함
-        icon.width = 40;
-        icon.height = 40;
-        h.appendChild(icon);
-      }
-      h.appendChild(document.createTextNode(info.name));
-      if (info.color) h.style.setProperty("--app-color", info.color);
-      if (info.dark) h.style.setProperty("--app-color-dark", info.dark);
-      if (it) h.appendChild(el("span", "ver", "v" + it.v.join(".")));
-      card.appendChild(h);
-      if (info.desc) card.appendChild(el("p", null, info.desc));
-      var links = el("div", "links");
-      if (!it) {
-        links.appendChild(el("span", "soon", T("준비 중", "Coming soon")));
-        card.appendChild(links);
-        box.appendChild(card);
-        return;
-      }
-      var msg = el("p", "dl-msg");
-      msg.setAttribute("role", "status");
-      var files = it.r.assets.filter(usable);
+      var files = it ? it.r.assets.filter(usable) : [];
       if (id === "winsnaplayout") {
         var executable = files.filter(function (asset) { return asset.name === "altosSNAP.exe"; });
         if (executable.length) files = executable;
       }
+
+      // 카드: [아이콘] [이름·판·플랫폼 / 소개 / 단추들], 그 아래 내려받기 안내와 모바일 칸
+      var card = el("article", "app");
+      if (info.color) card.style.setProperty("--app-color", info.color);
+      if (info.dark) card.style.setProperty("--app-color-dark", info.dark);
+      var head = el("div", "app-head");
+      if (info.icon) {
+        var ic = el("img", "app-icon");
+        ic.src = BASE + info.icon;
+        ic.alt = "";            // 이름이 바로 옆에 있으므로 화면 읽기 프로그램에는 읽히지 않게 함
+        ic.width = 56;
+        ic.height = 56;
+        head.appendChild(ic);
+      }
+      var main = el("div", "app-main");
+      var title = el("div", "app-title");
+      title.appendChild(el("h3", null, info.name));
+      if (it) title.appendChild(el("span", "ver", "v" + it.v.join(".")));
+      // 플랫폼 꼬리표: 받을 파일의 종류(Windows 등)와, 모바일 버전이 있으면 Android
+      var tags = [];
       files.forEach(function (a) {
-        // 단추 이름은 「다운로드 (용량)」. 한 앱에 파일이 둘 이상이면 무엇인지(Windows·Android 등)를 앞에 붙입니다.
-        var label = (files.length > 1 ? kindOf(a.name) + " " : "") + T("다운로드", "Download");
-        var link = el("a", null, label);
+        var k = kindOf(a.name);
+        if (k && k.indexOf("Windows") === 0) k = "Windows";
+        if (k && tags.indexOf(k) < 0) tags.push(k);
+      });
+      if (info.mobile && tags.indexOf("Android") < 0) tags.push("Android");
+      tags.forEach(function (t) { title.appendChild(el("span", "tag", t)); });
+      main.appendChild(title);
+      if (info.desc) main.appendChild(el("p", "desc", info.desc));
+
+      var links = el("div", "links");
+      var msg = el("p", "dl-msg");
+      msg.setAttribute("role", "status");
+      if (!it) {
+        links.appendChild(el("span", "soon", T("준비 중", "Coming soon")));
+      }
+      files.forEach(function (a) {
+        // 단추 이름은 「PC 버전 다운로드」와 용량. 한 앱에 파일이 둘 이상이면 무엇인지(Windows·Android 등)로 구분합니다.
+        var link = el("a", "btn-main");
         link.href = a.browser_download_url;
         link.title = a.name;
-        link.appendChild(el("small", null, "(" + sizeText(a.size) + ")"));
+        link.appendChild(icon(ICON_DOWN));
+        link.appendChild(document.createTextNode(files.length > 1 ? kindOf(a.name) + " " + T("다운로드", "Download")
+                                                                  : T("PC 버전 다운로드", "Download for PC")));
+        link.appendChild(el("small", null, sizeText(a.size)));
         // 내려받기는 브라우저가 조용히 시작하므로, 누른 것을 알 수 있게 단추 아래에 짧은 안내를 띄웁니다.
         // 브라우저마다(저장 위치를 묻는지 등) 다르게 동작하므로 어느 브라우저에도 맞는 말만 씁니다.
         link.addEventListener("click", function () {
@@ -163,8 +259,22 @@
         });
         links.appendChild(link);
       });
-      card.appendChild(links);
+      var panel = null;
+      if (info.mobile) {
+        var toggle = mobileToggle(id);
+        panel = mobilePanel(info);
+        toggle.addEventListener("click", function () {
+          var open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          panel.hidden = !open;
+        });
+        links.appendChild(toggle);
+      }
+      main.appendChild(links);
+      head.appendChild(main);
+      card.appendChild(head);
       card.appendChild(msg);
+      if (panel) card.appendChild(panel);
       box.appendChild(card);
     });
   }
