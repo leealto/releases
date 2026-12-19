@@ -15,19 +15,19 @@
   // color는 앱 아이콘의 대표색(밝은 화면), dark는 어두운 화면에서 읽히도록 밝힌 같은 계열 색입니다.
   // icon은 앱 이름 앞에 보이는 아이콘 그림(icons/ 폴더). 각 앱 저장소의 실제 앱 아이콘에서 가져옵니다.
   var APPS = [
-    { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=0.1.8",     color: "#A61237", dark: "#EE5F80",
+    { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=38de792",     color: "#A61237", dark: "#EE5F80",
       desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
                 "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes."),
       mobile: { play: "com.leealto.altosmemo", search: "altosMEMO",
         desc: T("Android 휴대폰용 altosMEMO입니다. PC 버전과 같은 계정(구글 또는 이메일)으로 로그인하면 PC와 폰의 메모가 바로 동기화됩니다. 메모 제목이나 연결 단어로 메모끼리 이어지고, 비밀번호로 잠근 메모는 지문이나 화면 잠금으로 열 수 있습니다. 광고는 없습니다.",
                 "altosMEMO for Android phones. Sign in with the same account as the PC version (Google or email) and your memos sync between your PC and phone right away. Memos link to each other by title or linked words, and you can open password-locked memos with your fingerprint or screen lock. No ads.") } },
-    { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg",      color: "#C60080", dark: "#F45CBF",
+    { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg?v=38de792",      color: "#C60080", dark: "#F45CBF",
       desc: T("설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다.",
                 "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all."),
       mobile: { play: "com.leealto.altospdf", search: "altosPDF",
         desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
                 "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
-    { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg", color: "#DE3163", dark: "#DE3163",
+    { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg?v=38de792", color: "#DE3163", dark: "#DE3163",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
     { id: "altospdf-mobile", hidden: true }   // Play 스토어로 배포하므로 이 페이지에는 싣지 않음

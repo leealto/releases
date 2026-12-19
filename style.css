@@ -105,8 +105,8 @@ h2.section { font-weight: 700; font-size: 1.375rem; margin: 0 0 16px; }
 #apps { display: flex; flex-direction: column; gap: 16px; }
 .app { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
 .app-head { display: flex; gap: 18px; align-items: flex-start; }
-/* 앱 아이콘: 흰 바탕 상자에 고유색 그림만 두고, 세 아이콘 모두 그림 테두리에 맞춰 잘라 상자 여백을 같게 함 */
-.app-icon { width: 56px; height: 56px; flex-shrink: 0; padding: 8px; background: #ffffff; border: 1px solid var(--line); border-radius: 14px; }
+/* 흰 바탕과 여백은 각 앱의 완성 SVG에 포함됩니다. */
+.app-icon { width: 56px; height: 56px; flex-shrink: 0; }
 .app-main { flex: 1 1 auto; min-width: 0; }
 .app-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .app-title h3 { margin: 0; font-weight: 700; font-size: 1.5rem; line-height: 1.3; color: var(--app-color, var(--text)); }
@@ -211,7 +211,7 @@ form button:disabled { opacity: 0.6; cursor: default; }
   #apps { gap: 12px; }
   .app { padding: 18px; }
   .app-head { gap: 12px; }
-  .app-icon { width: 48px; height: 48px; padding: 7px; border-radius: 12px; }
+  .app-icon { width: 48px; height: 48px; }
   .app-title { min-height: 48px; align-content: center; align-items: center; }
   .app-title h3 { font-size: 1.3rem; }
   .app .desc { margin: 12px 0 16px -60px; font-size: 0.94rem; }
