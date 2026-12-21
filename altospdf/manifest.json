@@ -1,9 +1,9 @@
 {
   "app": "altospdf",
-  "version": "1.10.0",
-  "url": "https://github.com/leealto/releases/releases/download/altospdf-v1.10.0/altosPDF.exe",
-  "size": 69044331,
-  "sha256": "281B313D20F644F13F1802DE7B1FA3A98A20EE82855AFF84D24ACB67B3BD6721",
-  "released": "2026-12-07",
-  "notes": "글자 삽입: 글자 색 8가지, 언제든 창 끌기·방향키로 위치 이동, 한/영 전환 문제 수정, 넣은 글자를 Del 키로 삭제. 문서 보기에서도 저장하지 않은 편집을 PDF로 저장"
+  "version": "1.11.0",
+  "url": "https://github.com/leealto/releases/releases/download/altospdf-v1.11.0/altosPDF.exe",
+  "size": 69080359,
+  "sha256": "0EC38F15E3837C1FB1FC519272C73B564C7E0DC4E3C5D4B568F3EAC0BA651B7A",
+  "released": "2026-12-21",
+  "notes": "PDF로 저장·병합할 때 원본의 책갈피(목차)를 유지, Ctrl+S로 저장, 링크 위에서 손가락 커서, 한글 등으로 암호를 건 문서 열기, 암호 문서의 형광펜 저장이 취소되던 문제 수정, 투명 바탕의 새 앱 아이콘"
 }
