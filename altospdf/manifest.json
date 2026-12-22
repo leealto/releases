@@ -1,9 +1,9 @@
 {
   "app": "altospdf",
-  "version": "1.11.0",
-  "url": "https://github.com/leealto/releases/releases/download/altospdf-v1.11.0/altosPDF.exe",
-  "size": 69080359,
-  "sha256": "0EC38F15E3837C1FB1FC519272C73B564C7E0DC4E3C5D4B568F3EAC0BA651B7A",
-  "released": "2026-12-21",
-  "notes": "PDF로 저장·병합할 때 원본의 책갈피(목차)를 유지, Ctrl+S로 저장, 링크 위에서 손가락 커서, 한글 등으로 암호를 건 문서 열기, 암호 문서의 형광펜 저장이 취소되던 문제 수정, 투명 바탕의 새 앱 아이콘"
+  "version": "1.12.0",
+  "url": "https://github.com/leealto/releases/releases/download/altospdf-v1.12.0/altosPDF.exe",
+  "size": 69151632,
+  "sha256": "A52B76BEDC0CA17E6DD08C4E229883EAED43B61076757226F754A75C551FECF5",
+  "released": "2026-12-22",
+  "notes": "글자를 고치면 다른 글자나 색이 사라지던 문제 수정, 문서 분할(쪽 수·범위), 비정상 종료 뒤 작업 복구, 옛 방식 암호 문서의 병합·글자 삽입·형광펜 저장 지원, 암호 문서에서 쪽을 추출할 때 암호 유지 여부 확인"
 }
