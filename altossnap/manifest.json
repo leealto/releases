@@ -1,13 +1,13 @@
 {
     "schemaVersion":  1,
     "product":  "altossnap",
-    "version":  "0.4.3",
-    "tag":  "winsnaplayout-v0.4.3",
-    "releaseUrl":  "https://github.com/leealto/releases/releases/tag/winsnaplayout-v0.4.3",
-    "downloadUrl":  "https://github.com/leealto/releases/releases/download/winsnaplayout-v0.4.3/altosSNAP.exe",
-    "sha256":  "1b7fdfc751ae89e2c2ad93b1d1afa3d41cd362cf95f8f637c25c5fe3b9ddc154",
-    "size":  296960,
+    "version":  "0.5.0",
+    "tag":  "winsnaplayout-v0.5.0",
+    "releaseUrl":  "https://github.com/leealto/releases/releases/tag/winsnaplayout-v0.5.0",
+    "downloadUrl":  "https://github.com/leealto/releases/releases/download/winsnaplayout-v0.5.0/altosSNAP.exe",
+    "sha256":  "4817738bcfd28418e94b57dd6de11663ccc80ff6bad01f0915c907b55d451389",
+    "size":  315904,
     "sourceRepository":  "https://github.com/leealto/WinSnapLayout",
-    "sourceCommit":  "f0320b788d9e3b1f4faa537778e051efcea98602",
+    "sourceCommit":  "f5ac3a3b9c7ea88b27fe1e41ed013652873c6b57",
     "sourceDirty":  false
 }
