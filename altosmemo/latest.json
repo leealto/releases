@@ -1,13 +1,13 @@
 {
-  "version": "0.3.15",
-  "notes": "앱이 더 빨리 열리고, 마지막으로 보던 탭과 메모가 그대로 다시 열립니다. 불러오는 중 표시도 더했습니다.",
-  "pub_date": "2026-12-15T15:38:13Z",
+  "version": "0.4.0",
+  "notes": "Ctrl+N(새 메모)·Ctrl+F(검색)와 방향키를 쓸 수 있습니다. 오류가 나면 빈 화면 대신 안내와 「다시 열기」가 나오고, 작은 창에서 메뉴가 잘리지 않습니다.",
+  "pub_date": "2026-12-24T16:49:00Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.3.15/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmFkT1MzZ25OYjk0aXhlUkVZeVJmSk12SU5zMlRZWkt1dXlZaldxQ0c2NXhwV0t2RjdsamthZy9nQkVjQm9lMnVnWTNQMzU0Qm5vZ1RpQXp0MVcrL2drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk3MzQ5MDE3CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuMy4xNQpMVC8wQnNXSjJiKzVCeXBqTDRmNDczS1FXcFVOTTVBWWtocFlia1QwOXZwMHpJNmF2eHg2TlMreGdVS3IzZUYvVVFtelpSL2VKKzdQeVJ1a1YyYmpBUT09Cg=="
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.4.0/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmZ1VU1OZEtOSWlmQ0pHVkY2Z2kxaUM3R2xEU1g2c1VhQm9LY2FnV0FSb2ZsSjc1RkZTUHh5MVZNK2pvcCtGcTV0YjNYdUdmaW05MEI1R1B4UExLWHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTMwOTA5CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuNC4wCi9wR0JiTURDcDE1MjNadGlTR0hra3l3TmJGMTF3cXBCb3RoVnVYY0NPZ2FMUzZiazRlbWlwRElBaGVlNWE4emxaZEJ2OVhPS2l3TkpMYWQwbFBoOUJnPT0K"
     }
   },
-  "size": 11827200,
-  "sha256": "1683649B5E2325E5630BCE064D36CF2FEF4473C68A33679FA8A06D5597946CB6"
+  "size": 11893248,
+  "sha256": "98796675997C745E69B13D2A9F15628C1014259E8BC5786A02F507E482BFDEE2"
 }
