@@ -1,13 +1,13 @@
 {
-  "version": "0.4.0",
-  "notes": "Ctrl+N(새 메모)·Ctrl+F(검색)와 방향키를 쓸 수 있습니다. 오류가 나면 빈 화면 대신 안내와 「다시 열기」가 나오고, 작은 창에서 메뉴가 잘리지 않습니다.",
-  "pub_date": "2026-12-24T16:49:00Z",
+  "version": "0.4.1",
+  "notes": "창을 좁게 줄여도 자리가 있으면 앱 이름이 보입니다. 앱 아이콘의 흰 바탕을 없애 투명하게 했습니다.",
+  "pub_date": "2026-12-24T17:23:09Z",
   "platforms": {
     "windows-x86_64": {
-      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.4.0/altosMEMO.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWmZ1VU1OZEtOSWlmQ0pHVkY2Z2kxaUM3R2xEU1g2c1VhQm9LY2FnV0FSb2ZsSjc1RkZTUHh5MVZNK2pvcCtGcTV0YjNYdUdmaW05MEI1R1B4UExLWHdFPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTMwOTA5CWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuNC4wCi9wR0JiTURDcDE1MjNadGlTR0hra3l3TmJGMTF3cXBCb3RoVnVYY0NPZ2FMUzZiazRlbWlwRElBaGVlNWE4emxaZEJ2OVhPS2l3TkpMYWQwbFBoOUJnPT0K"
+      "url": "https://github.com/SKIN-CODE/releases/releases/download/altosmemo-v0.4.1/altosMEMO.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVRWGRVV1FBUnozWlMrbmZvR2dZZGdMTnoxb0hZL2w4ZDlZSERhTm9Fd25LZGdMV0YrTUxBbEpDZzVpWE40dWpqNXJad0M0RkpGWGwwUXhXcnNEL2xDdDVTZTNIMEd4T1FjPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4MTMyOTcwCWZpbGU6YWx0b3NNRU1PLmV4ZQl2ZXJzaW9uOjAuNC4xCjhpcGRBMGM0QUdQeXRuWlNWbGNrelloUHJyUGtWRjJTTXdpZVpBVEt4ekZ1Z2pNRmUvL2E4VnJOL1dXalBNa05zSE5PcklESFh6MXNWa3Q4K09BMUNBPT0K"
     }
   },
-  "size": 11893248,
-  "sha256": "98796675997C745E69B13D2A9F15628C1014259E8BC5786A02F507E482BFDEE2"
+  "size": 11874816,
+  "sha256": "8F308502D0E0D6A6CB5D4980D563754BF96B80CAB12A6AD1D1BE97108AECA1B2"
 }
