@@ -30,6 +30,13 @@
     { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg?v=38de792", color: "#DC1784", dark: "#E972B4",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
+    // 모바일 전용 앱(PC 버전 없음). 정식 출시되면 mobile.desc 끝의 비공개 테스트 안내 문장을 지웁니다.
+    { id: "altostimer",      name: "altosTimer",      icon: "icons/altostimer.svg?v=e14691a",    color: "#DC1784", dark: "#E972B4",
+      desc: T("요리할 때, 일할 때, 운동할 때 두루 쓰는 Android용 다목적 타이머입니다. 물 끓이기 → 면 삶기처럼 순서가 있는 일을 최대 5단계까지 이어서 안내하고, 단계가 끝나면 다음 단계로 자동으로 넘어갑니다. 자주 쓰는 타이머는 32개까지 저장할 수 있습니다. 어떤 광고도 없습니다.",
+                "A multipurpose timer for Android, made for cooking, work and workouts. It walks you through up to 5 steps in a row, such as boiling water and then cooking noodles, and moves to the next step on its own. You can save up to 32 timers. No ads at all."),
+      mobile: { play: "com.leealto.altostimer", search: "altosTimer",
+        desc: T("Android 휴대폰·폴더블·태블릿용 altosTimer입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 다른 앱을 쓰는 동안에도 타이머가 계속 진행되고, 진행 중에 남은 시간을 늘리거나 줄일 수 있습니다. 소리, 진동, 무음도 실행 화면에서 바로 바꿀 수 있습니다. 지금은 정식 출시 전 비공개 테스트 중이라 테스트 참여자만 설치할 수 있습니다.",
+                "altosTimer for Android phones, foldables and tablets. No ads, no sign-in and no internet permission, so it collects no information. Timers keep running while you use other apps, and you can add or remove time as they run. Switch between sound, vibrate and silent right on the timer screen. It is currently in closed testing before its public release, so only registered testers can install it.") } },
     { id: "altospdf-mobile", hidden: true }   // Play 스토어로 배포하므로 이 페이지에는 싣지 않음
   ];
 
@@ -236,7 +243,7 @@
       var links = el("div", "links");
       var msg = el("p", "dl-msg");
       msg.setAttribute("role", "status");
-      if (!it) {
+      if (!it && !info.mobile) {   // 모바일 전용 앱은 「준비 중」 대신 모바일 단추만 보여 줌
         links.appendChild(el("span", "soon", T("준비 중", "Coming soon")));
       }
       files.forEach(function (a) {
