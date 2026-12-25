@@ -37,7 +37,8 @@
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
     // 모바일 전용 앱(PC 버전 없음). 정식 출시되면 mobile.desc 끝의 비공개 테스트 안내 문장을 지웁니다.
-    { id: "altostimer",      name: "altosTimer",      icon: "icons/altostimer.svg?v=e14691a",    color: "#DC1784", dark: "#E972B4",
+    // playOnly: true인 앱은 파일 없는 릴리스(태그 altostimer-vX.Y.Z)도 버전 표시에 씁니다. 다운로드는 Play에서만 합니다.
+    { id: "altostimer",      name: "altosTimer",      playOnly: true,      icon: "icons/altostimer.svg?v=e14691a",    color: "#DC1784", dark: "#E972B4",
       desc: T("요리할 때, 일할 때, 운동할 때 두루 쓰는 Android용 다목적 타이머입니다. 물 끓이기 → 면 삶기처럼 순서가 있는 일을 최대 5단계까지 이어서 안내하고, 단계가 끝나면 다음 단계로 자동으로 넘어갑니다. 자주 쓰는 타이머는 32개까지 저장할 수 있습니다. 어떤 광고도 없습니다.",
                 "A multipurpose timer for Android, made for cooking, work and workouts. It walks you through up to 5 steps in a row, such as boiling water and then cooking noodles, and moves to the next step on its own. You can save up to 32 timers. No ads at all."),
       shots: T(["한 번 누르면, 5단계까지", "요리도, 일도, 운동도", "기분 따라 고르는 10가지 테마", "NO 광고, NO 배너", "진행 중에도 바로 +1분", "나만의 순서를 만드세요"],
@@ -336,13 +337,14 @@
 
   function render(releases) {
     var latest = {};
+    var playOnly = APPS.filter(function (a) { return a.playOnly; }).map(function (a) { return a.id; });
     releases.forEach(function (r) {
       if (r.draft || r.prerelease) return;
       var m = TAG_RE.exec(r.tag_name || "");
       if (!m) return;
       var item = { id: m[1], v: [+m[2], +m[3], +m[4]], r: r };
       var files = (r.assets || []).filter(usable);
-      if (!files.length) return;
+      if (!files.length && playOnly.indexOf(item.id) < 0) return;
       if (!latest[item.id] || newer(item, latest[item.id])) latest[item.id] = item;
     });
 
