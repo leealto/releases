@@ -9,6 +9,6 @@ PC용 버전은 설치 없이 다운로드하고 실행하면 바로 실행되�
 - [alto의 앱 다운로드](https://leealto.github.io/releases/) · [English](https://leealto.github.io/releases/en/)
 - 한국어(`index.html`)와 영어(`en/index.html`)는 스타일(`style.css`)과 스크립트(`app.js`)를 함께 씁니다. 앱 소개나 문구를 바꾸면 두 언어를 함께 고칩니다(`app.js`의 문구는 `T("한국어", "English")`).
 
-- 앱 카드의 휴대폰 화면 이미지는 `shots/ko`, `shots/en`에 있습니다(`앱id-번호.webp` 720×1280, 섬네일 `앱id-번호-s.webp` 240×427). 바꾸면 `app.js`의 `shots` 제목도 순서에 맞춥니다. altosSNAP(`winsnaplayout-번호`)은 PC용 가로 이미지(1920×1200, 섬네일 480×300)이고 한국어만 있습니다.
+- 앱 카드의 휴대폰 화면 이미지는 `shots/ko`, `shots/en`에 있습니다(`앱id-번호.webp` 720×1280, 섬네일 `앱id-번호-s.webp` 240×427). 바꾸면 `app.js`의 `shots` 제목도 순서에 맞춥니다. altosSNAP(`winsnaplayout-번호`)은 PC용 가로 이미지(1920×1200, 섬네일 480×300)입니다.
 - 버전은 릴리스 태그(`앱id-vX.Y.Z`)에서 자동으로 읽습니다. Play로만 배포하는 altosTimer는 새 버전을 낼 때 파일 없이 태그만 올립니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`
 - 앱별 최신판을 내려받고, 로그인 없이 익명으로 요구사항을 보낼 수 있습니다.

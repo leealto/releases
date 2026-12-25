@@ -33,9 +33,10 @@
       mobile: { play: "com.leealto.altospdf", search: "altosPDF",
         desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
                 "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
-    // shotsWide: true면 PC 화면용 가로 이미지(크게 보기 1920×1200, 섬네일 480×300). altosSNAP은 한국어 이미지만 있어 한국어 페이지에만 보입니다.
+    // shotsWide: true면 PC 화면용 가로 이미지(크게 보기 1920×1200, 섬네일 480×300).
     { id: "winsnaplayout",   name: "altosSNAP",   shotsWide: true,
-      shots: EN ? null : ["흩어진 창들을 한 번에 제자리로", "자동 정렬도, 수동 정렬도 모두", "원하는 배치를 9개까지 저장"],
+      shots: T(["흩어진 창들을 한 번에 제자리로", "자동 정렬도, 수동 정렬도 모두", "원하는 배치를 9개까지 저장"],
+               ["Messy windows, back in place", "Auto-arrange, or fine-tune by hand", "Save up to 9 layouts"]),
         icon: "icons/winsnaplayout.svg?v=38de792", color: "#DC1784", dark: "#E972B4",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
