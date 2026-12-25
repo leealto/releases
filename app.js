@@ -14,16 +14,22 @@
   // 여기에 없는 새 앱도 태그 규칙만 지키면 태그 앞부분을 이름으로 해서 자동으로 나옵니다.
   // color는 앱 아이콘의 대표색(밝은 화면), dark는 어두운 화면에서 읽히도록 밝힌 같은 계열 색입니다.
   // icon은 앱 이름 앞에 보이는 아이콘 그림(icons/ 폴더). 각 앱 저장소의 실제 앱 아이콘에서 가져옵니다.
+  // shots는 휴대폰 화면 이미지의 제목들입니다. 그림은 shots/ko, shots/en 폴더의 「앱id-번호.webp」(크게 보기 720×1280)와
+  // 「앱id-번호-s.webp」(섬네일 240×427)이고, 제목 순서가 번호 순서입니다. 원본은 각 앱 저장소 store 폴더의 폰용 스토어 이미지입니다.
   var APPS = [
     { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=38de792",     color: "#DC1784", dark: "#E972B4",
       desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
                 "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes."),
+      shots: T(["메모끼리 저절로 연결", "제목만 써도 척척 이어져요", "내 손으로 쓱쓱 꾸며요", "글씨도 내 취향대로", "탭마다 고르는 16가지 색", "PC에서 쓰고 폰에서 이어서", "메모 하나도 앱 전체도 잠금", "밤에도 편하게, 검색은 빠르게"],
+               ["Notes link on their own", "Type a title, get a link", "Make it your own", "Type in your style", "16 colors for your tabs", "Start on PC, finish on phone", "Lock one note or the whole app", "Easy at night, quick to search"]),
       mobile: { play: "com.leealto.altosmemo", search: "altosMEMO",
         desc: T("Android 휴대폰용 altosMEMO입니다. PC 버전과 같은 계정(구글 또는 이메일)으로 로그인하면 PC와 폰의 메모가 바로 동기화됩니다. 메모 제목이나 연결 단어로 메모끼리 이어지고, 비밀번호로 잠근 메모는 지문이나 화면 잠금으로 열 수 있습니다. 광고는 없습니다.",
                 "altosMEMO for Android phones. Sign in with the same account as the PC version (Google or email) and your memos sync between your PC and phone right away. Memos link to each other by title or linked words, and you can open password-locked memos with your fingerprint or screen lock. No ads.") } },
     { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg?v=38de792",      color: "#DC1784", dark: "#E972B4",
       desc: T("설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다.",
                 "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all."),
+      shots: T(["광고 없이 바로 읽는 PDF", "보던 문서를 한눈에", "작은 글씨도 크게, 또렷하게", "한 번 탭해 전체 화면으로", "긴 문서도 원하는 쪽으로", "가로로 돌려 슬라이드를 크게", "길게 눌러 파일 관리"],
+               ["PDFs, without the ads", "Recent files at a glance", "Zoom in on the details", "One tap to go full screen", "Jump to any page", "Give slides more room", "Press and hold to manage files"]),
       mobile: { play: "com.leealto.altospdf", search: "altosPDF",
         desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
                 "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
@@ -34,6 +40,8 @@
     { id: "altostimer",      name: "altosTimer",      icon: "icons/altostimer.svg?v=e14691a",    color: "#DC1784", dark: "#E972B4",
       desc: T("요리할 때, 일할 때, 운동할 때 두루 쓰는 Android용 다목적 타이머입니다. 물 끓이기 → 면 삶기처럼 순서가 있는 일을 최대 5단계까지 이어서 안내하고, 단계가 끝나면 다음 단계로 자동으로 넘어갑니다. 자주 쓰는 타이머는 32개까지 저장할 수 있습니다. 어떤 광고도 없습니다.",
                 "A multipurpose timer for Android, made for cooking, work and workouts. It walks you through up to 5 steps in a row, such as boiling water and then cooking noodles, and moves to the next step on its own. You can save up to 32 timers. No ads at all."),
+      shots: T(["한 번 누르면, 5단계까지", "요리도, 일도, 운동도", "기분 따라 고르는 10가지 테마", "NO 광고, NO 배너", "진행 중에도 바로 +1분", "나만의 순서를 만드세요"],
+               ["One tap. Up to 5 steps.", "Cook. Work. Work out.", "10 themes for every mood", "Zero ads. Zero banners.", "Need more time? Just add it.", "Build your own routine"]),
       mobile: { play: "com.leealto.altostimer", search: "altosTimer",
         desc: T("Android 휴대폰·폴더블·태블릿용 altosTimer입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 다른 앱을 쓰는 동안에도 타이머가 계속 진행되고, 진행 중에 남은 시간을 늘리거나 줄일 수 있습니다. 소리, 진동, 무음도 실행 화면에서 바로 바꿀 수 있습니다. 지금은 정식 출시 전 비공개 테스트 중이라 테스트 참여자만 설치할 수 있습니다.",
                 "altosTimer for Android phones, foldables and tablets. No ads, no sign-in and no internet permission, so it collects no information. Timers keep running while you use other apps, and you can add or remove time as they run. Switch between sound, vibrate and silent right on the timer screen. It is currently in closed testing before its public release, so only registered testers can install it.") } },
@@ -159,6 +167,149 @@
     return panel;
   }
 
+  // 휴대폰 화면 이미지: 카드에는 섬네일 한 줄만 두고, 누르면 화면 전체에 크게 보여 줍니다.
+  // <dialog>를 써서 Esc로 닫기, 초점 가두기, 닫은 뒤 원래 섬네일로 초점 되돌리기를 브라우저에 맡깁니다.
+  var ICON_PREV = ["M15 5l-7 7 7 7"];
+  var ICON_NEXT = ["M9 5l7 7-7 7"];
+  var ICON_CLOSE = ["M6 6l12 12", "M18 6L6 18"];
+
+  function shotUrl(info, i, small) {
+    return BASE + "shots/" + (EN ? "en/" : "ko/") + info.id + "-" + (i + 1) + (small ? "-s" : "") + ".webp";
+  }
+
+  function shotStrip(info) {
+    var wrap = el("div", "shots");
+    var label = el("p", "shots-label");
+    label.appendChild(el("b", null, T("휴대폰 화면 " + info.shots.length + "장", info.shots.length + " phone screens")));
+    label.appendChild(el("span", "wide-only", T("누르면 크게 보입니다", "Click to enlarge")));
+    label.appendChild(el("span", "narrow-only", T("옆으로 밀고, 누르면 크게 보입니다", "Swipe, then tap to enlarge")));
+    wrap.appendChild(label);
+    var strip = el("div", "shots-strip");
+    info.shots.forEach(function (cap, i) {
+      var b = el("button", "shot");
+      b.type = "button";
+      b.setAttribute("aria-label", T("이미지 크게 보기: ", "Enlarge image: ") + cap);
+      var img = el("img");
+      img.loading = "lazy";
+      img.width = 79;
+      img.height = 140;
+      img.alt = "";
+      img.src = shotUrl(info, i, true);
+      b.appendChild(img);
+      b.addEventListener("click", function () { viewer().open(info, i); });
+      strip.appendChild(b);
+    });
+    wrap.appendChild(strip);
+    return wrap;
+  }
+
+  var theViewer = null;
+  function viewer() {
+    if (theViewer) return theViewer;
+    var info, at = 0;
+    var dlg = el("dialog", "viewer");
+    dlg.setAttribute("aria-label", T("휴대폰 화면 크게 보기", "Phone screen viewer"));
+
+    function round(cls, paths, name, act) {
+      var b = el("button", "v-btn " + cls);
+      b.type = "button";
+      b.setAttribute("aria-label", name);
+      b.appendChild(icon(paths));
+      b.addEventListener("click", act);
+      return b;
+    }
+    // 양옆의 흐린 이미지는 마우스용 덤이라 Tab 순서와 화면 읽기에서 뺍니다(화살표 단추와 같은 동작).
+    function side(act) {
+      var b = el("button", "v-side");
+      b.type = "button";
+      b.tabIndex = -1;
+      b.setAttribute("aria-hidden", "true");
+      var im = el("img");
+      im.alt = "";
+      b.appendChild(im);
+      b.addEventListener("click", act);
+      return b;
+    }
+    function go(d) { at = (at + d + info.shots.length) % info.shots.length; show(); }
+    function prev() { go(-1); }
+    function next() { go(1); }
+
+    var head = el("div", "v-head");
+    var ic = el("img", "v-icon");
+    ic.alt = "";
+    var name = el("b");
+    var count = el("span");
+    var names = el("div", "v-names");
+    names.appendChild(name);
+    names.appendChild(count);
+    head.appendChild(ic);
+    head.appendChild(names);
+    head.appendChild(round("v-close", ICON_CLOSE, T("닫기", "Close"), function () { dlg.close(); }));
+
+    var stage = el("div", "v-stage");
+    var left = side(prev), right = side(next);
+    var big = el("img", "v-img");
+    stage.appendChild(left);
+    stage.appendChild(round("v-prev", ICON_PREV, T("이전 이미지", "Previous image"), prev));
+    stage.appendChild(big);
+    stage.appendChild(round("v-next", ICON_NEXT, T("다음 이미지", "Next image"), next));
+    stage.appendChild(right);
+    var cap = el("p", "v-cap");
+    cap.setAttribute("aria-live", "polite");
+
+    dlg.appendChild(head);
+    dlg.appendChild(stage);
+    dlg.appendChild(cap);
+    document.body.appendChild(dlg);
+
+    function show() {
+      var n = info.shots.length;
+      // 큰 그림이 내려받아지는 동안에는 이미 받아 둔 섬네일을 바탕에 깔아 빈 화면이 보이지 않게 합니다.
+      big.style.backgroundImage = 'url("' + shotUrl(info, at, true) + '")';
+      big.src = shotUrl(info, at);
+      big.alt = info.name + ": " + info.shots[at];
+      left.firstChild.src = shotUrl(info, (at - 1 + n) % n);
+      right.firstChild.src = shotUrl(info, (at + 1) % n);
+      count.textContent = (at + 1) + " / " + n;
+      cap.textContent = info.shots[at];
+    }
+
+    dlg.addEventListener("keydown", function (ev) {
+      if (ev.key === "ArrowLeft") { ev.preventDefault(); prev(); }
+      if (ev.key === "ArrowRight") { ev.preventDefault(); next(); }
+    });
+    // 이미지와 단추 밖의 빈 곳을 누르면 닫습니다.
+    dlg.addEventListener("click", function (ev) {
+      if (ev.target === dlg || ev.target === stage) dlg.close();
+    });
+    dlg.addEventListener("close", function () { document.documentElement.classList.remove("viewer-open"); });
+    // 손가락으로 옆으로 밀어 넘기기(두 손가락 확대 중에는 넘기지 않음)
+    var x0 = null, y0 = 0;
+    stage.addEventListener("touchstart", function (ev) {
+      x0 = ev.touches.length === 1 ? ev.touches[0].clientX : null;
+      y0 = ev.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", function (ev) {
+      if (x0 === null || ev.touches.length) { x0 = null; return; }
+      var dx = ev.changedTouches[0].clientX - x0, dy = ev.changedTouches[0].clientY - y0;
+      x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    theViewer = {
+      open: function (which, i) {
+        info = which;
+        at = i;
+        ic.src = BASE + info.icon;
+        name.textContent = info.name;
+        show();
+        document.documentElement.classList.add("viewer-open");
+        dlg.showModal();
+      }
+    };
+    return theViewer;
+  }
+
   function fail() {
     box.innerHTML = "";
     var p = el("p", "status", T("최신판 목록을 지금 불러오지 못했습니다. 잠시 뒤 다시 열거나 ",
@@ -278,6 +429,7 @@
         links.appendChild(toggle);
       }
       main.appendChild(links);
+      if (info.shots) main.appendChild(shotStrip(info));
       head.appendChild(main);
       card.appendChild(head);
       card.appendChild(msg);
