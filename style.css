@@ -165,8 +165,6 @@ h2.section { font-weight: 700; font-size: 1.375rem; margin: 0 0 16px; }
 
 /* 휴대폰 화면 섬네일 한 줄. 자리가 모자라면 옆으로 밀어 봄(4px 여백은 초점 테두리가 잘리지 않게 하는 자리) */
 .shots { margin-top: 20px; }
-.shots-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 6px; font-size: 0.8125rem; color: var(--muted); }
-.shots-label b { font-size: 0.875rem; font-weight: 600; color: var(--text); }
 .shots-strip { display: flex; gap: 10px; overflow-x: auto; margin: 0 -4px; padding: 4px; scrollbar-width: thin; }
 .shot { flex: 0 0 auto; width: 79px; height: 140px; padding: 0; border: 0; border-radius: 10px; overflow: hidden; background: var(--soft); cursor: zoom-in; }
 .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
@@ -196,6 +194,11 @@ h2.section { font-weight: 700; font-size: 1.375rem; margin: 0 0 16px; }
 .v-side img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .v-cap { margin: 0; text-wrap: balance; padding: 0 24px 24px; text-align: center; font-weight: 600; }
 @media (max-width: 1100px) { .v-side { display: none; } }
+/* PC 화면용 가로 이미지(16:10) */
+.shots-wide .shot { width: 224px; }
+.viewer-wide { --vh: min(calc(100dvh - 176px), calc((100vw - 208px) / 1.6), 1000px); }
+.viewer-wide .v-img { aspect-ratio: 16 / 10; border-radius: 14px; }
+.viewer-wide .v-side { display: none; }
 
 /* 연락처와 요구사항 보내기 */
 .bottom { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px; align-items: start; }
@@ -268,8 +271,10 @@ form button:disabled { opacity: 0.6; cursor: default; }
   .shots { margin-left: -60px; }
   .shots-strip { gap: 8px; margin: 0 -18px; padding: 4px 18px 6px; scrollbar-width: none; }
   .shot { width: 88px; height: 156px; }
+  .shots-wide .shot { width: 224px; height: 140px; }
   /* 크게 보기: 이미지가 화면 폭을 채우고, 넘기는 단추는 제목 양옆(아래)으로 */
   .viewer { --vh: min(calc(100dvh - 168px), calc((100vw - 32px) * 16 / 9)); }
+  .viewer-wide { --vh: calc((100vw - 32px) / 1.6); }
   .v-head { padding: 12px 12px 0 16px; }
   .v-prev, .v-next { position: absolute; bottom: 20px; }
   .v-prev { left: 16px; }
@@ -280,6 +285,7 @@ form button:disabled { opacity: 0.6; cursor: default; }
 /* 가로로 눕힌 휴대폰: 이미지를 화면 높이에 맞추고 머리글은 겹쳐 띄움 */
 @media (max-height: 500px) {
   .viewer { --vh: calc(100dvh - 24px); }
+  .viewer-wide { --vh: min(calc(100dvh - 24px), calc((100vw - 208px) / 1.6)); }
   .v-head { position: absolute; inset: 0 0 auto 0; z-index: 1; pointer-events: none; }
   .v-close { pointer-events: auto; }
   .v-names { visibility: hidden; }

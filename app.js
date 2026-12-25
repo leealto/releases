@@ -33,7 +33,10 @@
       mobile: { play: "com.leealto.altospdf", search: "altosPDF",
         desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
                 "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
-    { id: "winsnaplayout",   name: "altosSNAP",   icon: "icons/winsnaplayout.svg?v=38de792", color: "#DC1784", dark: "#E972B4",
+    // shotsWide: true면 PC 화면용 가로 이미지(크게 보기 1920×1200, 섬네일 480×300). altosSNAP은 한국어 이미지만 있어 한국어 페이지에만 보입니다.
+    { id: "winsnaplayout",   name: "altosSNAP",   shotsWide: true,
+      shots: EN ? null : ["흩어진 창들을 한 번에 제자리로", "자동 정렬도, 수동 정렬도 모두", "원하는 배치를 9개까지 저장"],
+        icon: "icons/winsnaplayout.svg?v=38de792", color: "#DC1784", dark: "#E972B4",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
     // 모바일 전용 앱(PC 버전 없음). 정식 출시되면 mobile.desc 끝의 비공개 테스트 안내 문장을 지웁니다.
@@ -179,12 +182,11 @@
   }
 
   function shotStrip(info) {
-    var wrap = el("div", "shots");
-    var label = el("p", "shots-label");
-    label.appendChild(el("b", null, T("휴대폰 화면 " + info.shots.length + "장", info.shots.length + " phone screens")));
-    label.appendChild(el("span", "wide-only", T("누르면 크게 보입니다", "Click to enlarge")));
-    label.appendChild(el("span", "narrow-only", T("옆으로 밀고, 누르면 크게 보입니다", "Swipe, then tap to enlarge")));
-    wrap.appendChild(label);
+    var wide = !!info.shotsWide;
+    var wrap = el("div", wide ? "shots shots-wide" : "shots");
+    // 화면에는 제목 줄을 두지 않고, 화면 읽기 프로그램에만 무엇인지 알립니다.
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-label", wide ? T("PC 화면 이미지", "PC screens") : T("휴대폰 화면 이미지", "Phone screens"));
     var strip = el("div", "shots-strip");
     info.shots.forEach(function (cap, i) {
       var b = el("button", "shot");
@@ -192,7 +194,7 @@
       b.setAttribute("aria-label", T("이미지 크게 보기: ", "Enlarge image: ") + cap);
       var img = el("img");
       img.loading = "lazy";
-      img.width = 79;
+      img.width = wide ? 224 : 79;
       img.height = 140;
       img.alt = "";
       img.src = shotUrl(info, i, true);
@@ -209,7 +211,7 @@
     if (theViewer) return theViewer;
     var info, at = 0;
     var dlg = el("dialog", "viewer");
-    dlg.setAttribute("aria-label", T("휴대폰 화면 크게 보기", "Phone screen viewer"));
+    dlg.setAttribute("aria-label", T("이미지 크게 보기", "Image viewer"));
 
     function round(cls, paths, name, act) {
       var b = el("button", "v-btn " + cls);
@@ -303,6 +305,7 @@
         at = i;
         ic.src = BASE + info.icon;
         name.textContent = info.name;
+        dlg.classList.toggle("viewer-wide", !!info.shotsWide);
         show();
         document.documentElement.classList.add("viewer-open");
         dlg.showModal();
