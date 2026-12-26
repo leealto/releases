@@ -1,10 +1,10 @@
-# WinSnapLayout
+# altosSNAP
 
 Windows의 여러 모니터에 열린 창을 배치하고 9개 슬롯에 저장·복원합니다.
 
 **현재 버전: 0.2.5** · Windows 10/11 · 32비트/64비트 공용 · 별도 설치 없음
 
-[WinSnapLayout 0.2.5 내려받기](https://github.com/SKIN-CODE/releases/releases/download/winsnaplayout-v0.2.5/WinSnapLayout-0.2.5-win-anycpu.zip) · [릴리스와 검증 정보](https://github.com/SKIN-CODE/releases/releases/tag/winsnaplayout-v0.2.5)
+[altosSNAP 0.2.5 내려받기](https://github.com/leealto/releases/releases/download/winsnaplayout-v0.2.5/WinSnapLayout-0.2.5-win-anycpu.zip) · [릴리스와 검증 정보](https://github.com/leealto/releases/releases/tag/winsnaplayout-v0.2.5)
 
 ## 설치와 업데이트
 
