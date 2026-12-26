@@ -3,11 +3,11 @@
   "product": "winsnaplayout",
   "version": "0.3.0",
   "tag": "winsnaplayout-v0.3.0",
-  "releaseUrl": "https://github.com/SKIN-CODE/releases/releases/tag/winsnaplayout-v0.3.0",
-  "downloadUrl": "https://github.com/SKIN-CODE/releases/releases/download/winsnaplayout-v0.3.0/WinSnapLayout-0.3.0-win-anycpu.zip",
+  "releaseUrl": "https://github.com/leealto/releases/releases/tag/winsnaplayout-v0.3.0",
+  "downloadUrl": "https://github.com/leealto/releases/releases/download/winsnaplayout-v0.3.0/WinSnapLayout-0.3.0-win-anycpu.zip",
   "sha256": "7b01b95181d5f391ac25f658f4e4356c8b84e16ea844c77f2fbb9997f9deefc9",
   "size": 178533,
-  "sourceRepository": "https://github.com/SKIN-CODE/WinSnapLayout",
+  "sourceRepository": "https://github.com/leealto/WinSnapLayout",
   "sourceCommit": "461842f6b0144560bb92f8e156a418ef48c59564",
   "sourceDirty": false
 }
