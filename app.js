@@ -247,6 +247,14 @@
     box.appendChild(empty);
     update();
   }
+  // Google Play Console의 앱 다운로드 크기(ARMv8, XXXHDPI).
+  // 비공개 Timer는 같은 화면 밀도의 한국어 Android 15용 bundletool 추정치.
+  const phoneSizes = {
+    "altosmemo@0.4.3": "7.45",
+    "altospdf@1.2.11": "12.8",
+    "altostimer@1.0.1": "10.2"
+  };
+
   function installCard(info, card, head, links, msg, tags, release, files) {
     const version = release && release.v.join(".");
     const metadata = el("div", "release-info");
@@ -259,8 +267,11 @@
     }
     if (info.mobile) {
       const playVersion = info.playOnly ? version : info.mobile.version;
-      phoneVersion.textContent = "Android " + (playVersion ? "v" + playVersion : "Google Play") +
-        T(" · 용량은 기기별로 다름", " · Size varies by device");
+      const mb = phoneSizes[info.id + "@" + playVersion];
+      const reference = info.id === "altostimer" && playVersion === "1.0.1";
+      phoneVersion.textContent = (reference ? T("Android 참고용 ", "Android reference ") : "Android ") + (playVersion ? "v" + playVersion : "Google Play") +
+        (mb ? T(" · 일반폰 약 ", " · Phone ~") + mb + " MB" : "");
+      if (mb) phoneVersion.title = T("일반 스마트폰 기준 예상 다운로드 용량", "Estimated download size on a standard phone");
       metadata.appendChild(phoneVersion);
     }
     head.querySelector(".app-main").appendChild(metadata);
