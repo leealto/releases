@@ -339,6 +339,10 @@ button.choice:hover {color:var(--text)}
 .app-head,.pitch,.app .links,.extra,.app .dl-msg {margin:0 20px}
 .app-head {align-items:center;margin-top:18px;gap:12px}
 .app-icon {width:34px;height:34px}
+@media (prefers-color-scheme: dark) {
+  .app-head {gap:8px}
+  .app-icon {width:48px;height:48px;filter:url("#app-symbol")}
+}
 .pitch {margin-block:10px 16px;min-height:3.3em;word-break:keep-all;overflow-wrap:anywhere}
 .app .links {align-items:center}
 .pitch {color:var(--text-2)}
