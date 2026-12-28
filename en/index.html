@@ -9,8 +9,8 @@
 <title>alto's App Downloads</title>
 <meta name="description" content="Download the latest versions of the Windows PC and Android apps made by alto.">
 <link rel="preload" href="../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=6">
+<link rel="preload" href="../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=7">
 <link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/">
 <link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/">
 </head>
@@ -25,9 +25,15 @@
 
   <section class="hero">
     <h1>alto's App Downloads</h1>
+  </section>
+  <p class="download-note">Windows may warn you about an unknown publisher when opening unsigned PC downloads. Check the source before running any file.</p>
+  <div id="apps"><p class="status">Loading the latest versions…</p></div>
+  <noscript><p class="status">This page needs JavaScript. You can download the apps directly from the <a href="https://github.com/leealto/releases/releases">GitHub releases list</a>.</p></noscript>
+
+  <details class="intro"><summary>About these apps</summary>
     <p class="lead">This is where alto's Windows PC and Android apps are shared. I built these apps because I wasn't satisfied with existing commercial apps, and my basic stance is to share them non-commercially.</p>
     <p class="sub">I plan to keep them free, though I may reconsider for apps that use the cloud, such as altosMEMO, if the number of users grows. The icon designs, concepts, screen layouts and system designs of all these apps are my own creations. You are free to share them, but commercial use is not allowed.</p>
-  </section>
+
 
   <ul class="pillars">
     <li>
@@ -47,15 +53,7 @@
     </li>
   </ul>
 
-  <div class="notice" role="note">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
-    <p>The PC apps are not signed with a Windows code-signing certificate (which costs money), so <b class="warn">Windows may show warnings such as "Windows protected your PC" or "Unknown publisher" when you run them.</b> In that warning, click <b class="run">"More info → Run anyway"</b> to start the app. Every release is reviewed several times with the latest top AI models to make sure there are no security problems.</p>
-  </div>
-
-  <h2 class="section">Downloads</h2>
-  <div id="apps"><p class="status">Loading the latest versions…</p></div>
-  <noscript><p class="status">This page needs JavaScript. You can download the apps directly from the <a href="https://github.com/leealto/releases/releases">GitHub releases list</a>.</p></noscript>
-
+  </details>
   <div class="bottom">
     <section class="contact">
       <h2 class="section">Contact</h2>
@@ -93,6 +91,6 @@
     </section>
   </div>
 </main>
-<script src="../app.js?v=9"></script>
+<script src="../app.js?v=10"></script>
 </body>
 </html>

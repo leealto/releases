@@ -9,8 +9,8 @@
 <title>alto의 앱 다운로드</title>
 <meta name="description" content="alto가 만든 Windows PC용 앱과 Android 앱의 최신판을 내려받는 곳입니다.">
 <link rel="preload" href="fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/Pretendard-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="preload" href="fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=7">
 <link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/">
 <link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/">
 </head>
@@ -25,9 +25,15 @@
 
   <section class="hero">
     <h1>alto의 앱 다운로드</h1>
+  </section>
+  <p class="download-note">현재 PC용 다운로드 파일은 서명되지 않아 Windows에서 게시자 확인 경고가 표시될 수 있습니다. 실행 전 파일 출처를 확인해 주세요.</p>
+  <div id="apps"><p class="status">최신판을 불러오는 중입니다…</p></div>
+  <noscript><p class="status">이 페이지는 JavaScript가 필요합니다. <a href="https://github.com/leealto/releases/releases">GitHub 배포 목록</a>에서 직접 받을 수 있습니다.</p></noscript>
+
+  <details class="intro"><summary>앱 소개와 이용 안내</summary>
     <p class="lead">alto가 만든 Windows PC용 앱과 Android 앱을 배포하는 곳입니다. 개발자 스스로가 기존 상업적 앱들에 불만족해서 만든 앱들이며, 비상업적으로 배포하는 것이 기본적인 제 입장입니다.</p>
     <p class="sub">계속 무료로 운영할 예정입니다만, altosMEMO 같이 클라우드를 사용하는 앱은 사용자가 늘어나면 재고할 수도 있을 것 같습니다. 모든 앱들의 icon 디자인, 컨셉, 화면구성과 시스템의 구성은 제 창작물입니다. 배포는 자유롭지만, 상업적 이용은 금합니다.</p>
-  </section>
+
 
   <ul class="pillars">
     <li>
@@ -47,15 +53,7 @@
     </li>
   </ul>
 
-  <div class="notice" role="note">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z"/><path d="M12 10v5"/><path d="M12 18h.01"/></svg>
-    <p>PC 앱은 윈도우용 서명(유료임)이 없어 <b class="warn">실행하면 윈도우에서 '보안 경고', '게시자 알 수 없음' 등의 경고가 뜰 수 있습니다.</b> 그 경고창의 <b class="run">'추가 정보 → 실행'</b>을 클릭해 실행하면 됩니다. 항상 최고 모델의 AI들을 이용해 보안 문제가 없도록 여러 번 감수해 배포합니다.</p>
-  </div>
-
-  <h2 class="section">앱 내려받기</h2>
-  <div id="apps"><p class="status">최신판을 불러오는 중입니다…</p></div>
-  <noscript><p class="status">이 페이지는 JavaScript가 필요합니다. <a href="https://github.com/leealto/releases/releases">GitHub 배포 목록</a>에서 직접 받을 수 있습니다.</p></noscript>
-
+  </details>
   <div class="bottom">
     <section class="contact">
       <h2 class="section">연락처</h2>
@@ -93,6 +91,6 @@
     </section>
   </div>
 </main>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

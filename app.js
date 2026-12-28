@@ -117,19 +117,6 @@
   var ICON_CHEVRON = ["M6 9l6 6 6-6"];
   var ICON_PLAY = ["M5 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 5 3.5z"];
 
-  function mobileToggle(id) {
-    var b = el("button", "btn-sub");
-    b.type = "button";
-    b.setAttribute("aria-expanded", "false");
-    b.setAttribute("aria-controls", "mobile-" + id);
-    b.appendChild(icon(ICON_PHONE));
-    b.appendChild(document.createTextNode(T("모바일 버전 다운로드", "Mobile version")));
-    var chev = icon(ICON_CHEVRON);
-    chev.classList.add("chev");
-    b.appendChild(chev);
-    return b;
-  }
-
   function mobilePanel(info) {
     var m = info.mobile;
     var panel = el("div", "mobile");
@@ -139,7 +126,7 @@
     text.appendChild(el("div", "m-label", "ANDROID · GOOGLE PLAY"));
     text.appendChild(el("p", "m-desc", m.desc));
     var search = el("p", "m-search");
-    search.appendChild(el("span", "wide-only", T("휴대폰 카메라로 오른쪽 QR 코드를 비추면 Play 스토어가 열립니다. ",
+    search.appendChild(el("span", "wide-only", T("휴대폰 카메라로 QR 코드를 비추면 Play 스토어가 열립니다. ",
                                                  "Point your phone's camera at the QR code to open the Play Store. ")));
     search.appendChild(document.createTextNode(T("Play 스토어에서 ", "You can also search for ")));
     search.appendChild(el("b", "term", m.search));
@@ -151,7 +138,7 @@
     a.target = "_blank";
     a.rel = "noopener";
     a.appendChild(icon(ICON_PLAY, true));
-    a.appendChild(document.createTextNode(T("Google Play에서 열기", "Open in Google Play")));
+    a.appendChild(document.createTextNode("Google Play"));
     actions.appendChild(a);
     actions.appendChild(el("span", "m-note", T("Android 전용입니다. 아이폰용은 아직 없습니다.", "Android only. There is no iPhone version yet.")));
     text.appendChild(actions);
@@ -178,35 +165,127 @@
   var ICON_NEXT = ["M9 5l7 7-7 7"];
   var ICON_CLOSE = ["M6 6l12 12", "M18 6L6 18"];
 
-  function shotUrl(info, i, small) {
-    return BASE + "shots/" + (EN ? "en/" : "ko/") + info.id + "-" + (i + 1) + (small ? "-s" : "") + ".webp";
-  }
-
-  function shotStrip(info) {
-    var wide = !!info.shotsWide;
-    var wrap = el("div", wide ? "shots shots-wide" : "shots");
-    // 화면에는 제목 줄을 두지 않고, 화면 읽기 프로그램에만 무엇인지 알립니다.
-    wrap.setAttribute("role", "group");
-    wrap.setAttribute("aria-label", wide ? T("PC 화면 이미지", "PC screens") : T("휴대폰 화면 이미지", "Phone screens"));
-    var strip = el("div", "shots-strip");
-    info.shots.forEach(function (cap, i) {
-      var b = el("button", "shot");
-      b.type = "button";
-      b.setAttribute("aria-label", T("이미지 크게 보기: ", "Enlarge image: ") + cap);
-      var img = el("img");
+  // 기기별 대표 이미지. 숫자는 기존 스토어 이미지 번호입니다.
+  const showcases = {
+    altosmemo: {
+      sync: [T("PC에서 쓰던 메모를 휴대폰에서 그대로 이어 쓰세요.", "Start on your PC and keep writing on your phone."), "altosmemo-pc.png", "altosmemo-phone.png"],
+      Windows: [T("자주 보는 메모는 바탕화면에 붙여 두세요.", "Pin frequently used notes to your desktop."), "altosmemo-pc.png"],
+      Android: [T("PC와 동기화하고, 메모를 연결하고, 중요한 메모는 잠그세요.", "Sync with your PC, link notes and lock private ones."), 6, 1, 7]
+    },
+    altospdf: {
+      Windows: [T("PDF에 글자를 추가하고 페이지를 정리하거나 형광펜으로 표시하세요.", "Add text, organize pages and highlight passages."), "altospdf-04-add-text.png", "altospdf-02-organize.png", "altospdf-03-highlight.png"],
+      Android: [T("광고 없이 읽고 작은 글자를 확대하거나 원하는 쪽으로 이동하세요.", "Read ad-free, zoom in and jump to any page."), 1, 3, 5]
+    },
+    winsnaplayout: { Windows: [T("흩어진 창을 한 번에 정리하고 최대 9개 배치를 저장하세요.", "Arrange your windows and save up to nine layouts."), 1, 3] },
+    altostimer: { Android: [T("최대 5단계를 이어서 실행하세요. 현재 비공개 테스트 참여자만 설치할 수 있습니다.", "Run up to five steps in sequence. Installation is currently limited to closed testers."), 1, 6, 5] }
+  };
+  const captions = {
+    "altosmemo-pc.png": T("PC 메모 목록", "Desktop notes"),
+    "altosmemo-phone.png": T("휴대폰 메모 목록", "Phone notes"),
+    "altospdf-04-add-text.png": T("글자 추가", "Add text"),
+    "altospdf-02-organize.png": T("페이지 정리", "Organize pages"),
+    "altospdf-03-highlight.png": T("형광펜 표시", "Highlight text")
+  };
+  function gallery(info, mode, entries) {
+    const wrap = el("div", "gallery " + mode);
+    const items = entries.map(x => ({
+      file: typeof x === "number" ? info.id + "-" + x : x,
+      label: typeof x === "number" ? info.shots[x - 1] : captions[x]
+    }));
+    items.forEach((item, i) => {
+      if (mode === "sync" && i) wrap.appendChild(icon(["M2 8h20l-5-5","M22 16H2l5 5"]));
+      const wide = mode === "Windows" || (mode === "sync" && !i);
+      const view = { name: info.name + " · " + (wide ? "Windows" : "Android"), icon: info.icon,
+        shotsWide: wide, items: mode === "sync" ? [item] : items };
+      view.shots = view.items.map(x => x.label);
+      const button = el("button", "preview");
+      const img = el("img");
+      img.alt = item.label;
       img.loading = "lazy";
-      img.width = wide ? 224 : 79;
-      img.height = 140;
-      img.alt = "";
-      img.src = shotUrl(info, i, true);
-      b.appendChild(img);
-      b.addEventListener("click", function () { viewer().open(info, i); });
-      strip.appendChild(b);
+      img.src = shotUrl(view, mode === "sync" ? 0 : i, true);
+      button.appendChild(img);
+      button.onclick = () => viewer().open(view, mode === "sync" ? 0 : i);
+      wrap.appendChild(button);
     });
-    wrap.appendChild(strip);
     return wrap;
   }
-
+  function shotUrl(info, i, small) {
+    const file = info.items[i].file;
+    return BASE + "shots/" + (EN ? "en/" : "ko/") + file +
+      (file.endsWith(".png") ? "" : small ? "-s.webp" : ".webp");
+  }
+  const cards = [];
+  function setupFilters() {
+    const bar = el("div", "filterbar");
+    const search = el("input");
+    search.type = "search";
+    search.placeholder = T("앱 이름이나 기능 검색", "Find an app or feature");
+    search.setAttribute("aria-label", search.placeholder);
+    const empty = el("p", "status", T("검색 결과가 없습니다.", "No matching apps."));
+    let active = "";
+    function update() {
+      cards.forEach(c => {
+        c.card.hidden = !!(active && !c.modes.includes(active)) ||
+          !c.key.includes(search.value.trim().toLowerCase());
+      });
+      empty.hidden = cards.some(c => !c.card.hidden);
+    }
+    ["", "Windows", "Android"].forEach(mode => {
+      const b = el("button", "choice", mode || T("전체", "All"));
+      b.setAttribute("aria-pressed", String(!mode));
+      b.onclick = () => {
+        active = mode;
+        bar.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+        cards.forEach(c => c.select(mode));
+        update();
+      };
+      bar.appendChild(b);
+    });
+    search.oninput = update;
+    bar.appendChild(search);
+    box.before(bar);
+    box.appendChild(empty);
+    update();
+  }
+  function installCard(info, card, head, links, msg, tags) {
+    const data = Object.hasOwn(showcases, info.id) ? showcases[info.id] : null;
+    const modes = data ? Object.keys(data) : tags;
+    const tabs = el("div", "device-tabs");
+    const media = el("div");
+    const copy = el("p", "pitch");
+    const about = el("details", "extra");
+    about.appendChild(el("summary", null, T("기능 및 설치 안내", "Features and installation")));
+    const pc = el("p", "desc", info.desc);
+    const panel = info.mobile && mobilePanel(info);
+    const play = panel && panel.querySelector("a");
+    if (play) links.appendChild(play);
+    about.appendChild(pc);
+    if (panel) about.appendChild(panel);
+    function select(mode) {
+      if (!data) return;
+      if (!data[mode]) mode = modes[0];
+      const [text, ...entries] = data[mode];
+      Array.from(tabs.children).forEach((b,i) => b.setAttribute("aria-pressed", String(modes[i] === mode)));
+      media.replaceChildren(gallery(info, mode, entries));
+      copy.textContent = text;
+      pc.hidden = mode === "Android";
+      if (panel) panel.hidden = mode === "Windows";
+      Array.from(links.children).forEach(x => x.hidden = x === play ? mode === "Windows" : mode === "Android");
+      head.querySelectorAll(".ver").forEach(x => x.hidden = mode === "Android" && !info.playOnly);
+      msg.classList.remove("show");
+    }
+    if (data) modes.forEach(mode => {
+      const label = mode === "sync" ? T("실시간 연동", "Live sync") : mode;
+      const b = el(modes.length > 1 ? "button" : "span", "choice", label);
+      if (modes.length > 1) b.onclick = () => select(mode);
+      tabs.appendChild(b);
+    });
+    if (data) card.append(tabs, media);
+    card.append(head, copy, links, msg);
+    if (info.desc || panel) card.appendChild(about);
+    select("");
+    cards.push({ card, modes, select, key: [info.name, info.desc, info.mobile?.desc, ...modes].join(" ").toLowerCase() });
+  }
   var theViewer = null;
   function viewer() {
     if (theViewer) return theViewer;
@@ -307,6 +386,7 @@
         ic.src = BASE + info.icon;
         name.textContent = info.name;
         dlg.classList.toggle("viewer-wide", !!info.shotsWide);
+        dlg.classList.toggle("single", info.shots.length === 1);
         show();
         document.documentElement.classList.add("viewer-open");
         dlg.showModal();
@@ -393,9 +473,9 @@
         if (k && tags.indexOf(k) < 0) tags.push(k);
       });
       if (info.mobile && tags.indexOf("Android") < 0) tags.push("Android");
-      tags.forEach(function (t) { title.appendChild(el("span", "tag", t)); });
+      if (!Object.hasOwn(showcases, id)) tags.forEach(function (t) { title.appendChild(el("span", "tag", t)); });
       main.appendChild(title);
-      if (info.desc) main.appendChild(el("p", "desc", info.desc));
+
 
       var links = el("div", "links");
       var msg = el("p", "dl-msg");
@@ -423,25 +503,11 @@
         });
         links.appendChild(link);
       });
-      var panel = null;
-      if (info.mobile) {
-        var toggle = mobileToggle(id);
-        panel = mobilePanel(info);
-        toggle.addEventListener("click", function () {
-          var open = toggle.getAttribute("aria-expanded") !== "true";
-          toggle.setAttribute("aria-expanded", String(open));
-          panel.hidden = !open;
-        });
-        links.appendChild(toggle);
-      }
-      main.appendChild(links);
-      if (info.shots) main.appendChild(shotStrip(info));
       head.appendChild(main);
-      card.appendChild(head);
-      card.appendChild(msg);
-      if (panel) card.appendChild(panel);
+      installCard(info, card, head, links, msg, tags);
       box.appendChild(card);
     });
+    setupFilters();
   }
 
   loadReleases().then(render).catch(fail);
