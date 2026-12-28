@@ -11,5 +11,6 @@ PC용 버전은 설치 없이 다운로드하고 실행하면 바로 실행되�
 
 - 카드 탭과 기기별 대표 이미지(1~3장)는 `app.js`의 `showcases`에서 관리합니다. 숫자는 기존 WebP 번호이며, PNG 파일은 두 언어 폴더에 같은 이름으로 넣고 `captions`에 제목을 등록합니다. `sync`는 실제로 연동되는 앱에만 지정합니다. Windows 다운로드는 현재 GitHub 릴리스의 최신 파일을 사용합니다.
 - 앱 카드의 휴대폰 화면 이미지는 `shots/ko`, `shots/en`에 있습니다(`앱id-번호.webp` 720×1280, 섬네일 `앱id-번호-s.webp` 240×427). 바꾸면 `app.js`의 `shots` 제목도 순서에 맞춥니다. altosSNAP(`winsnaplayout-번호`)은 PC용 가로 이미지(1920×1200, 섬네일 480×300)입니다.
-- 버전은 릴리스 태그(`앱id-vX.Y.Z`)에서 자동으로 읽습니다. Play로만 배포하는 altosTimer는 새 버전을 낼 때 파일 없이 태그만 올립니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`
+- Windows와 Android를 함께 배포하는 앱은 Google Play 게시 확인 후 `app.js`의 `mobile.version`을 갱신하고 두 언어 HTML의 스크립트 버전도 함께 올립니다. Windows 용량은 릴리스 파일 크기이며 Play 용량은 기기에 따라 다릅니다.
+- Windows와 Play 전용 앱의 버전은 릴리스 태그(`앱id-vX.Y.Z`)에서 자동으로 읽습니다. Play로만 배포하는 altosTimer는 새 버전을 낼 때 파일 없이 태그만 올립니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`
 - 앱별 최신판을 내려받고, 로그인 없이 익명으로 요구사항을 보낼 수 있습니다.

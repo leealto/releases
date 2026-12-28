@@ -116,7 +116,9 @@ h2.section { font-weight: 700; font-size: 1.375rem; margin: 0 0 16px; }
 .app-main { flex: 1 1 auto; min-width: 0; }
 .app-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; }
 .app-title h3 { margin: 0; font-weight: 700; font-size: 1.5rem; line-height: 1.3; color: var(--accent); }
-.app-title .ver { font-size: 0.875rem; color: var(--muted); }
+.release-info { display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:4px;color:var(--muted);font-size:.84rem;line-height:1.55;font-variant-numeric:tabular-nums }
+.release-info .ver {word-break:keep-all}
+.app-head .app-title {min-height:0}
 .app-title .tag { font-size: 0.78rem; font-weight: 600; color: var(--text-2); border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
 .app .desc { margin: 8px 0 18px; font-size: 0.97rem; color: var(--body); }
 
@@ -341,7 +343,7 @@ button.choice:hover {color:var(--text)}
 .app-icon {width:34px;height:34px}
 @media (prefers-color-scheme: dark) {
   .app-head {gap:8px}
-  .app-icon {width:48px;height:48px;filter:url("#app-symbol")}
+  .app-icon {width:48px;height:48px}
 }
 .pitch {margin-block:10px 16px;min-height:3.3em;word-break:keep-all;overflow-wrap:anywhere}
 .app .links {align-items:center}

@@ -17,32 +17,32 @@
   // shots는 휴대폰 화면 이미지의 제목들입니다. 그림은 shots/ko, shots/en 폴더의 「앱id-번호.webp」(크게 보기 720×1280)와
   // 「앱id-번호-s.webp」(섬네일 240×427)이고, 제목 순서가 번호 순서입니다. 원본은 각 앱 저장소 store 폴더의 폰용 스토어 이미지입니다.
   var APPS = [
-    { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=38de792",     color: "#DC1784", dark: "#E972B4",
+    { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=gradient1",     color: "#DC1784", dark: "#E972B4",
       desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
                 "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes."),
       shots: T(["메모끼리 저절로 연결", "제목만 써도 척척 이어져요", "내 손으로 쓱쓱 꾸며요", "글씨도 내 취향대로", "탭마다 고르는 16가지 색", "PC에서 쓰고 폰에서 이어서", "메모 하나도 앱 전체도 잠금", "밤에도 편하게, 검색은 빠르게"],
                ["Notes link on their own", "Type a title, get a link", "Make it your own", "Type in your style", "16 colors for your tabs", "Start on PC, finish on phone", "Lock one note or the whole app", "Easy at night, quick to search"]),
-      mobile: { play: "com.leealto.altosmemo", search: "altosMEMO",
+      mobile: { version: "0.4.3", play: "com.leealto.altosmemo", search: "altosMEMO",
         desc: T("Android 휴대폰용 altosMEMO입니다. PC 버전과 같은 계정(구글 또는 이메일)으로 로그인하면 PC와 폰의 메모가 바로 동기화됩니다. 메모 제목이나 연결 단어로 메모끼리 이어지고, 비밀번호로 잠근 메모는 지문이나 화면 잠금으로 열 수 있습니다. 광고는 없습니다.",
                 "altosMEMO for Android phones. Sign in with the same account as the PC version (Google or email) and your memos sync between your PC and phone right away. Memos link to each other by title or linked words, and you can open password-locked memos with your fingerprint or screen lock. No ads.") } },
-    { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg?v=38de792",      color: "#DC1784", dark: "#E972B4",
+    { id: "altospdf",        name: "altosPDF",        icon: "icons/altospdf.svg?v=gradient1",      color: "#DC1784", dark: "#E972B4",
       desc: T("설치 없이 실행할 수 있는 파워풀한 PDF 문서 뷰어 & 편집기입니다. 기존 글자의 수정이나 새로운 글 추가가 가능합니다. 형광펜 기능이나 쪽 편집은 물론, 탐색기에서 오른 버튼 메뉴로 PDF 문서 병합, 이미지들을 PDF 문서로 만들 수도 있습니다. 어떤 광고도 없습니다.",
                 "A powerful PDF viewer and editor that runs without installation. You can edit existing text and add new text. Along with highlighting and page editing, you can merge PDFs or turn images into a PDF from the right-click menu in File Explorer. No ads at all."),
       shots: T(["광고 없이 바로 읽는 PDF", "보던 문서를 한눈에", "작은 글씨도 크게, 또렷하게", "한 번 탭해 전체 화면으로", "긴 문서도 원하는 쪽으로", "가로로 돌려 슬라이드를 크게", "길게 눌러 파일 관리"],
                ["PDFs, without the ads", "Recent files at a glance", "Zoom in on the details", "One tap to go full screen", "Jump to any page", "Give slides more room", "Press and hold to manage files"]),
-      mobile: { play: "com.leealto.altospdf", search: "altosPDF",
+      mobile: { version: "1.2.11", play: "com.leealto.altospdf", search: "altosPDF",
         desc: T("Android 휴대폰·태블릿용 가벼운 PDF 뷰어입니다. 광고와 로그인이 없고 인터넷 권한도 없어 어떤 정보도 수집하지 않습니다. 문서·다운로드 폴더의 PDF를 바로 열고, 두 손가락 확대, 페이지 이동, 비밀번호가 걸린 PDF 열기, 공유와 인쇄를 할 수 있습니다. PDF 편집은 PC 버전에서 할 수 있습니다.",
                 "A light PDF viewer for Android phones and tablets. No ads, no sign-in and no internet permission, so it collects no information. Open PDFs in your Documents and Download folders, pinch to zoom, jump to a page, open password-protected PDFs, and share or print. To edit PDFs, use the PC version.") } },
     // shotsWide: true면 PC 화면용 가로 이미지(크게 보기 1920×1200, 섬네일 480×300).
     { id: "winsnaplayout",   name: "altosSNAP",   shotsWide: true,
       shots: T(["흩어진 창들을 한 번에 제자리로", "자동 정렬도, 수동 정렬도 모두", "원하는 배치를 9개까지 저장"],
                ["Messy windows, back in place", "Auto-arrange, or fine-tune by hand", "Save up to 9 layouts"]),
-        icon: "icons/winsnaplayout.svg?v=38de792", color: "#DC1784", dark: "#E972B4",
+        icon: "icons/winsnaplayout.svg?v=gradient1", color: "#DC1784", dark: "#E972B4",
       desc: T("모니터 안에 어지럽게 흩어진 앱 창들을 내가 원하는 모양대로 저장하고 바로 바꿀 수 있는 가벼운 Window용 유틸리티입니다. 설치도 필요 없고 광고도 없습니다. 모니터를 2대 이상 사용한다면 모니터 별로 저장합니다. 강력한 자동정렬 창 기능도 있고, 숫자키에 최대 9개의 상태를 저장할 수 있습니다.",
                 "A lightweight Windows utility that saves the arrangement of app windows scattered across your monitor exactly the way you like and switches to it instantly. No installation and no ads. If you use two or more monitors, layouts are saved per monitor. It also has a powerful automatic window arrangement feature, and you can store up to 9 layouts on the number keys.") },
     // 모바일 전용 앱(PC 버전 없음). 정식 출시되면 mobile.desc 끝의 비공개 테스트 안내 문장을 지웁니다.
     // playOnly: true인 앱은 파일 없는 릴리스(태그 altostimer-vX.Y.Z)도 버전 표시에 씁니다. 다운로드는 Play에서만 합니다.
-    { id: "altostimer",      name: "altosTimer",      playOnly: true,      icon: "icons/altostimer.svg?v=e14691a",    color: "#DC1784", dark: "#E972B4",
+    { id: "altostimer",      name: "altosTimer",      playOnly: true,      icon: "icons/altostimer.svg?v=gradient1",    color: "#DC1784", dark: "#E972B4",
       desc: T("요리할 때, 일할 때, 운동할 때 두루 쓰는 Android용 다목적 타이머입니다. 물 끓이기 → 면 삶기처럼 순서가 있는 일을 최대 5단계까지 이어서 안내하고, 단계가 끝나면 다음 단계로 자동으로 넘어갑니다. 자주 쓰는 타이머는 32개까지 저장할 수 있습니다. 어떤 광고도 없습니다.",
                 "A multipurpose timer for Android, made for cooking, work and workouts. It walks you through up to 5 steps in a row, such as boiling water and then cooking noodles, and moves to the next step on its own. You can save up to 32 timers. No ads at all."),
       shots: T(["한 번 누르면, 5단계까지", "요리도, 일도, 운동도", "기분 따라 고르는 10가지 테마", "NO 광고, NO 배너", "진행 중에도 바로 +1분", "나만의 순서를 만드세요"],
@@ -247,7 +247,23 @@
     box.appendChild(empty);
     update();
   }
-  function installCard(info, card, head, links, msg, tags) {
+  function installCard(info, card, head, links, msg, tags, release, files) {
+    const version = release && release.v.join(".");
+    const metadata = el("div", "release-info");
+    const pcVersion = el("span", "ver");
+    const phoneVersion = el("span", "ver");
+    if (version && !info.playOnly) {
+      const size = files.length === 1 && sizeText(files[0].size);
+      pcVersion.textContent = (showcases[info.id] ? "Windows " : "") + "v" + version + (size ? " · " + size : "");
+      metadata.appendChild(pcVersion);
+    }
+    if (info.mobile) {
+      const playVersion = info.playOnly ? version : info.mobile.version;
+      phoneVersion.textContent = "Android " + (playVersion ? "v" + playVersion : "Google Play") +
+        T(" · 용량은 기기별로 다름", " · Size varies by device");
+      metadata.appendChild(phoneVersion);
+    }
+    head.querySelector(".app-main").appendChild(metadata);
     const data = Object.hasOwn(showcases, info.id) ? showcases[info.id] : null;
     const modes = data ? Object.keys(data) : tags;
     const tabs = el("div", "device-tabs");
@@ -271,7 +287,8 @@
       pc.hidden = mode === "Android";
       if (panel) panel.hidden = mode === "Windows";
       Array.from(links.children).forEach(x => x.hidden = x === play ? mode === "Windows" : mode === "Android");
-      head.querySelectorAll(".ver").forEach(x => x.hidden = mode === "Android" && !info.playOnly);
+      pcVersion.hidden = mode === "Android";
+      phoneVersion.hidden = mode === "Windows";
       msg.classList.remove("show");
     }
     if (data) modes.forEach(mode => {
@@ -464,7 +481,6 @@
       var main = el("div", "app-main");
       var title = el("div", "app-title");
       title.appendChild(el("h3", null, info.name));
-      if (it) title.appendChild(el("span", "ver", "v" + it.v.join(".")));
       // 플랫폼 꼬리표: 받을 파일의 종류(Windows 등)와, 모바일 버전이 있으면 Android
       var tags = [];
       files.forEach(function (a) {
@@ -491,7 +507,7 @@
         link.appendChild(icon(ICON_DOWN));
         link.appendChild(document.createTextNode(files.length > 1 ? kindOf(a.name) + " " + T("다운로드", "Download")
                                                                   : T("PC 버전 다운로드", "Download for PC")));
-        link.appendChild(el("small", null, sizeText(a.size)));
+        if (files.length > 1) link.appendChild(el("small", null, sizeText(a.size)));
         // 내려받기는 브라우저가 조용히 시작하므로, 누른 것을 알 수 있게 단추 아래에 짧은 안내를 띄웁니다.
         // 브라우저마다(저장 위치를 묻는지 등) 다르게 동작하므로 어느 브라우저에도 맞는 말만 씁니다.
         link.addEventListener("click", function () {
@@ -504,7 +520,7 @@
         links.appendChild(link);
       });
       head.appendChild(main);
-      installCard(info, card, head, links, msg, tags);
+      installCard(info, card, head, links, msg, tags, it, files);
       box.appendChild(card);
     });
     setupFilters();
