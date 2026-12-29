@@ -126,6 +126,21 @@
   document.querySelectorAll('[data-f="download"]').forEach(a => a.addEventListener("click", () => {
     a.parentElement.querySelector('[data-f="started"]').hidden = false;
   }));
+  // Windows에서는 웹 페이지의 설치 파일을 거치지 않도록 Store 앱을 바로 엶. 앱이 열리지 않는 PC를 위해 웹 페이지 링크를 함께 둠
+  const STORE_PAGE = /^https:\/\/apps\.microsoft\.com\/detail\/([0-9A-Z]{12})$/;
+  if (/Windows NT/.test(navigator.userAgent)) document.querySelectorAll(".panel a.btn").forEach(a => {
+    const m = STORE_PAGE.exec(a.href);
+    if (!m) return;
+    const web = el("a", null, T("Store 앱이 열리지 않으면 웹 페이지에서 설치", "Store app didn't open? Install from the web page"));
+    web.href = a.href;
+    web.target = "_blank";
+    web.rel = "noopener";
+    const line = el("p", "note");
+    line.append(web);
+    a.after(line);
+    a.href = "ms-windows-store://pdp/?ProductId=" + m[1];
+    a.removeAttribute("target");
+  });
   // Android 휴대폰으로 방문하면 Android 칸을 먼저 보여 줌
   const android = document.querySelector(".panels #android");
   if (android && /Android/i.test(navigator.userAgent)) android.parentElement.prepend(android);
