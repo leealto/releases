@@ -311,7 +311,7 @@ ${APPS.map(a => `      <tr><th scope="row"><a href="${home}${a.id}/">${a.name}</
          `The Windows files for ${files.map(a => a.name).join(" and ")} do not carry a publisher signature, which requires a paid certificate. Windows may therefore show a “Windows protected your PC” message the first time you run them. Check the file as follows before running it.`)}</p>
   <ol class="steps">
     <li>${T("이 사이트의 앱 페이지에서 내려받은 파일인지 확인합니다.", "Make sure you downloaded the file from an app page on this site.")}</li>
-    <li>${T("파일이 있는 폴더에서 PowerShell을 열고 아래 명령을 실행합니다.", "Open PowerShell in the folder that contains the file and run one of these commands.")}
+    <li>${T("파일이 있는 폴더에서 PowerShell을 열고 아래 명령을 실행합니다.", `Open PowerShell in the folder that contains the file and run ${files.length > 1 ? "one of these commands" : "this command"}.`)}
 ${files.map(a => `      <pre><code>Get-FileHash .\\${a.windows.file}</code></pre>`).join("\n")}
     </li>
     <li>${T(`표시된 값이 앱 페이지의 버전 기록에 있는 SHA-256 값과 일치하는지 대조합니다. (${files.map(a => `<a href="${home}${a.id}/#history">${a.name} 버전 기록</a>`).join(", ")}) 일치하지 않으면 실행하지 마십시오.`,

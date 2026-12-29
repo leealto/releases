@@ -1,7 +1,7 @@
 # alto의 Apps
 
 이 곳은 alto가 개발한 앱들을 배포하는 곳입니다.
-PC용 버전은 설치 없이 다운로드하고 실행하면 바로 실행되는 방식입니다. altosMEMO의 PC 버전은 [Microsoft Store](https://apps.microsoft.com/detail/9NKQLM8GFXBJ)에서 설치합니다.
+PC용 [altosMEMO](https://apps.microsoft.com/detail/9NKQLM8GFXBJ)와 [altosPDF](https://apps.microsoft.com/detail/9MXWLNJFTJ81)는 Microsoft Store에서 설치합니다. altosSNAP은 설치 없이 파일을 내려받아 바로 실행하는 방식입니다.
 
 
 ## 다운로드 페이지
@@ -27,8 +27,8 @@ node tools/build.mjs
 
 ### 새 버전을 낼 때
 
-- **Windows 파일로 배포하는 앱(altosPDF, altosSNAP)**: GitHub 릴리스(`앱id-vX.Y.Z`)를 올리면 페이지가 버전, 날짜, 용량, SHA-256, 버전 기록을 자동으로 반영합니다. 한국어 변경 내용은 릴리스 설명에서 `- `로 시작하는 줄을 읽습니다. 영어 변경 내용까지 보이려면 `content.mjs`의 `history` 맨 앞에 추가합니다.
-- **Microsoft Store로 배포하는 앱(altosMEMO)**: 스토어에 공개된 뒤 `windows.version`을 고칩니다. 앱을 파일 배포에서 스토어로 옮길 때는 `windows` 항목을 altosMEMO와 같은 `kind: "store"` 형식으로 바꿉니다.
+- **Windows 파일로 배포하는 앱(altosSNAP)**: GitHub 릴리스(`앱id-vX.Y.Z`)를 올리면 페이지가 버전, 날짜, 용량, SHA-256, 버전 기록을 자동으로 반영합니다. 한국어 변경 내용은 릴리스 설명에서 `- `로 시작하는 줄을 읽습니다. 영어 변경 내용까지 보이려면 `content.mjs`의 `history` 맨 앞에 추가합니다.
+- **Microsoft Store로 배포하는 앱(altosMEMO, altosPDF)**: 스토어에 공개된 뒤 `windows.version`을 고칩니다. 앱을 파일 배포에서 스토어로 옮길 때는 `windows` 항목을 altosMEMO와 같은 `kind: "store"` 형식으로 바꿉니다.
 - **Google Play로 배포하는 앱**: Play에 공개된 뒤 `android.version`과 `size`를 고칩니다. 용량은 Play Console의 앱 크기 보고서(ARMv8, XXXHDPI)의 일반 스마트폰 기준 예상 다운로드 크기입니다.
 - **altosTimer**: 새 버전을 낼 때 파일 없이 태그만 올리면 버전이 자동으로 바뀝니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`. 정식 출시되면 `testing` 줄과 비공개 테스트 안내 문구를 지웁니다.
 - **새 앱**: 자동으로 나타나지 않습니다. `content.mjs`의 `APPS`와 `PRIVACY`에 항목을 추가합니다.

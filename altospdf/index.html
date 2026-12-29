@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 이 페이지에 필요한 곳으로만 한정 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; form-action 'self'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" sizes="64x64" href="../icons/alto-tab.png">
 <title>altosPDF | alto의 앱 다운로드</title>
@@ -42,19 +42,15 @@
 <section class="install" aria-label="버전별 설치">
   <h2>설치</h2>
   <div class="panels">
-  <article class="panel" id="windows" data-tag="altospdf" data-file="altosPDF.exe" data-v="1.12.0">
+  <article class="panel" id="windows">
     <h3>Windows <span data-f="version">1.12.0</span></h3>
     <dl>
-      <div><dt>배포일</dt><dd data-f="date">2026-12-22</dd></div>
-      <div><dt>용량</dt><dd data-f="size">66 MB</dd></div>
-      <div><dt>지원 환경</dt><dd>Windows 10·11 (64비트)</dd></div>
-      <div><dt>배포처</dt><dd>GitHub</dd></div>
+      <div><dt>지원 환경</dt><dd>Windows 10(버전 1809 이상), Windows 11 (64비트)</dd></div>
+      <div><dt>배포처</dt><dd>Microsoft Store</dd></div>
     </dl>
-    <a class="btn" data-f="download" href="https://github.com/leealto/releases/releases/download/altospdf-v1.12.0/altosPDF.exe">다운로드</a>
+    <a class="btn" href="https://apps.microsoft.com/detail/9MXWLNJFTJ81" target="_blank" rel="noopener">Microsoft Store에서 설치</a>
     <p class="note" data-f="started" role="status" hidden>다운로드를 시작했습니다. 진행 상황은 브라우저의 다운로드 목록에서 확인하시기 바랍니다.</p>
-    <p class="note">설치 과정이 없습니다. 내려받은 파일을 원하는 폴더에 저장하고 실행하시면 됩니다.</p>
-    <p class="note">게시자 서명이 없는 파일이므로 처음 실행할 때 Windows 경고가 표시될 수 있습니다. <a href="../about/#warning">경고 확인 및 파일 검증 방법</a></p>
-    <p class="note"><a href="#history">이전 버전 다운로드</a></p>
+    <p class="note">설치와 업데이트는 Microsoft Store가 처리합니다. GitHub에서 내려받은 이전 실행 파일은 더 이상 업데이트되지 않으므로, 앱 설정에서 「Windows 통합 제거」를 누르고 파일을 삭제한 후 Store 버전을 설치하시기 바랍니다.</p>
   </article>
   <article class="panel" id="android">
     <h3>Android <span data-f="version">1.2.11</span></h3>
@@ -68,7 +64,7 @@
     <figure class="qr"><img src="../qr/altospdf-play.svg" alt="altosPDF Google Play 주소 QR 코드" width="96" height="96"><figcaption>휴대폰 카메라로 스캔하면 Google Play가 열립니다.</figcaption></figure>
   </article>
   </div>
-  <p class="sub after">Google Play는 최신 버전만 제공합니다. iPhone용 앱은 없습니다.</p>
+  <p class="sub after">Microsoft Store, Google Play는 최신 버전만 제공합니다. iPhone용 앱은 없습니다.</p>
 </section>
 
 <section>
@@ -103,96 +99,6 @@
   </ul>
 </section>
 
-<section id="history" data-tag="altospdf" data-file="altosPDF.exe">
-  <h2>Windows 버전 기록</h2>
-  <p class="sub">이전 버전을 실행하면 새 버전 업데이트 안내가 표시됩니다. 이전 버전을 계속 사용하시려면 앱 설정에서 업데이트 확인을 해제하십시오.</p>
-  <ol class="history">
-      <li data-v="1.12.0">
-        <div class="ver"><b>1.12.0</b><time datetime="2026-12-22">2026-12-22</time></div>
-        <div class="changes">
-          <ul><li>문서 분할 기능 추가(페이지 수 또는 범위 지정)</li><li>비정상 종료 후 작업 복구</li><li>글자 수정 시 다른 글자나 색상이 사라지는 문제 해결</li><li>이전 방식으로 암호화된 문서의 병합, 글자 삽입, 형광펜 저장 지원</li></ul>
-          <details><summary>SHA-256</summary><code>a52b76bedc0ca17e6dd08c4e229883eaed43b61076757226f754a75c551fecf5</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.12.0/altosPDF.exe" aria-label="altosPDF 1.12.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.11.0">
-        <div class="ver"><b>1.11.0</b><time datetime="2026-12-21">2026-12-21</time></div>
-        <div class="changes">
-          <ul><li>저장과 병합 시 원본 책갈피(목차) 유지</li><li>Ctrl+S 저장 지원</li><li>암호 문서의 형광펜 저장이 취소되는 문제 해결</li></ul>
-          <details><summary>SHA-256</summary><code>0ec38f15e3837c1fb1fc519272c73b564c7e0dc4e3c5d4b568f3eac0ba651b7a</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.11.0/altosPDF.exe" aria-label="altosPDF 1.11.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.10.0">
-        <div class="ver"><b>1.10.0</b><time datetime="2026-12-07">2026-12-07</time></div>
-        <div class="changes">
-          <ul><li>삽입 글자의 색상 8종 지원, 위치 이동과 삭제 개선</li><li>한/영 전환 문제 해결</li></ul>
-          <details><summary>SHA-256</summary><code>281b313d20f644f13f1802de7b1fa3a98a20ee82855aff84d24acb67b3bd6721</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.10.0/altosPDF.exe" aria-label="altosPDF 1.10.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-  </ol>
-  <details class="older"><summary>이전 버전 7개 더 보기</summary>
-    <ol class="history">
-      <li data-v="1.9.5">
-        <div class="ver"><b>1.9.5</b><time datetime="2026-12-01">2026-12-01</time></div>
-        <div class="changes">
-          <ul><li>업데이트 확인 주소 변경</li></ul>
-          <details><summary>SHA-256</summary><code>fd0f09a967328d0c15e69035f96587416eb5e6c73c0caf54baf5c70edee02766</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.9.5/altosPDF.exe" aria-label="altosPDF 1.9.5 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.9.4">
-        <div class="ver"><b>1.9.4</b><time datetime="2026-12-01">2026-12-01</time></div>
-        <div class="changes">
-          <ul><li>가로·세로 페이지가 혼합된 문서에서 페이지가 잘리는 문제 해결</li></ul>
-          <details><summary>SHA-256</summary><code>8ef788e540bf9844923d9060e921c5c97b4a30c906f1466ffb3dcd58a790b3bd</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.9.4/altosPDF.exe" aria-label="altosPDF 1.9.4 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.9.3">
-        <div class="ver"><b>1.9.3</b><time datetime="2026-11-13">2026-11-13</time></div>
-        <div class="changes">
-          <ul><li>앱 아이콘과 로고 변경</li></ul>
-          <details><summary>SHA-256</summary><code>76ef9df93b96f710011ce56e54a73cbe773379584bbb24ff7c2b712241895337</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.9.3/altosPDF.exe" aria-label="altosPDF 1.9.3 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.8.0">
-        <div class="ver"><b>1.8.0</b><time datetime="2026-11-04">2026-11-04</time></div>
-        <div class="changes">
-          <ul><li>편집 결과를 문서 보기, 인쇄, 이미지 저장에 동일하게 반영</li></ul>
-          <details><summary>SHA-256</summary><code>3453dc7994b6d1088da16caca73e40d1607a6b02fdfd006f6b29414cb8dcdfff</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.8.0/altosPDF.exe" aria-label="altosPDF 1.8.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.7.1">
-        <div class="ver"><b>1.7.1</b><time datetime="2026-10-27">2026-10-27</time></div>
-        <div class="changes">
-          <ul><li>탐색기 오른쪽 클릭 메뉴의 중복 항목 제거</li></ul>
-          <details><summary>SHA-256</summary><code>e4e24a8d8c5048e1440c1526acab2477998c1b5c1359c111f01d1da2f24d80c9</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.7.1/altosPDF.exe" aria-label="altosPDF 1.7.1 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.7.0">
-        <div class="ver"><b>1.7.0</b><time datetime="2026-10-16">2026-10-16</time></div>
-        <div class="changes">
-          <ul><li>탐색기에서 이미지를 PDF로 변환하는 기능 추가</li></ul>
-          <details><summary>SHA-256</summary><code>07cdf03ee3140f72dd12bd1214fe90b6b7bb305b44a57437890f0a2d828e80a4</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.7.0/altosPDF.exe" aria-label="altosPDF 1.7.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-      <li data-v="1.0.0">
-        <div class="ver"><b>1.0.0</b><time datetime="2026-08-30">2026-08-30</time></div>
-        <div class="changes">
-          <ul><li>첫 배포 버전</li></ul>
-          <details><summary>SHA-256</summary><code>8940a75a5b29e4be2e6e90e26d13e775f258aef3b1453c89492b896cf7a13b3b</code></details>
-        </div>
-        <a class="btn quiet" href="https://github.com/leealto/releases/releases/download/altospdf-v1.0.0/altosPDF.exe" aria-label="altosPDF 1.0.0 다운로드">다운로드 <small>66 MB</small></a>
-      </li>
-    </ol>
-  </details>
-</section>
 <section>
   <h2>개인정보와 문의</h2>
   <ul class="links">

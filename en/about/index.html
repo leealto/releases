@@ -50,7 +50,7 @@
     <thead><tr><th scope="col">App</th><th scope="col">Data collected</th><th scope="col">Internet use</th><th scope="col">Policy</th></tr></thead>
     <tbody>
       <tr><th scope="row">altosMEMO</th><td data-label="Data collected">Account details (email, plus name and profile photo address with Google sign-in), your notes and app settings</td><td data-label="Internet use">Sign-in and note sync</td><td data-label="Policy"><a href="../../altosmemo/privacy-policy.html" aria-label="altosMEMO privacy policy">Read</a></td></tr>
-      <tr><th scope="row">altosPDF Windows</th><td data-label="Data collected">None</td><td data-label="Internet use">Update checks (can be turned off)</td><td data-label="Policy"><a href="../../altospdf/windows-privacy-policy.html" aria-label="altosPDF Windows privacy policy">Read</a></td></tr>
+      <tr><th scope="row">altosPDF Windows</th><td data-label="Data collected">None</td><td data-label="Internet use">No connections (Microsoft Store version)</td><td data-label="Policy"><a href="../../altospdf/windows-privacy-policy.html" aria-label="altosPDF Windows privacy policy">Read</a></td></tr>
       <tr><th scope="row">altosPDF Android</th><td data-label="Data collected">None</td><td data-label="Internet use">No internet permission</td><td data-label="Policy"><a href="../../altospdf-mobile/privacy-policy.html" aria-label="altosPDF Android privacy policy">Read</a></td></tr>
       <tr><th scope="row">altosSNAP</th><td data-label="Data collected">None</td><td data-label="Internet use">Update checks</td><td data-label="Policy">Not applicable</td></tr>
       <tr><th scope="row">altosTimer</th><td data-label="Data collected">None</td><td data-label="Internet use">No internet permission</td><td data-label="Policy"><a href="../../altostimer/privacy-policy.html" aria-label="altosTimer privacy policy">Read</a></td></tr>
@@ -64,7 +64,7 @@
     <thead><tr><th scope="col">App</th><th scope="col">Windows</th><th scope="col">Android</th></tr></thead>
     <tbody>
       <tr><th scope="row"><a href="../altosmemo/">altosMEMO</a></th><td data-label="Windows">Microsoft Store</td><td data-label="Android">Google Play</td></tr>
-      <tr><th scope="row"><a href="../altospdf/">altosPDF</a></th><td data-label="Windows">GitHub</td><td data-label="Android">Google Play</td></tr>
+      <tr><th scope="row"><a href="../altospdf/">altosPDF</a></th><td data-label="Windows">Microsoft Store</td><td data-label="Android">Google Play</td></tr>
       <tr><th scope="row"><a href="../altossnap/">altosSNAP</a></th><td data-label="Windows">GitHub</td><td data-label="Android">None</td></tr>
       <tr><th scope="row"><a href="../altostimer/">altosTimer</a></th><td data-label="Windows">None</td><td data-label="Android">Google Play (Closed test)</td></tr>
     </tbody>
@@ -73,14 +73,13 @@
 
 <section id="warning">
   <h2>The Windows warning and verifying files</h2>
-  <p>The Windows files for altosPDF and altosSNAP do not carry a publisher signature, which requires a paid certificate. Windows may therefore show a “Windows protected your PC” message the first time you run them. Check the file as follows before running it.</p>
+  <p>The Windows files for altosSNAP do not carry a publisher signature, which requires a paid certificate. Windows may therefore show a “Windows protected your PC” message the first time you run them. Check the file as follows before running it.</p>
   <ol class="steps">
     <li>Make sure you downloaded the file from an app page on this site.</li>
-    <li>Open PowerShell in the folder that contains the file and run one of these commands.
-      <pre><code>Get-FileHash .\altosPDF.exe</code></pre>
+    <li>Open PowerShell in the folder that contains the file and run this command.
       <pre><code>Get-FileHash .\altosSNAP.exe</code></pre>
     </li>
-    <li>Compare the result with the SHA-256 value in the app's version history (<a href="../altospdf/#history">altosPDF</a>, <a href="../altossnap/#history">altosSNAP</a>). If they do not match, do not run the file.</li>
+    <li>Compare the result with the SHA-256 value in the app's version history (<a href="../altossnap/#history">altosSNAP</a>). If they do not match, do not run the file.</li>
     <li>If they match, select “More info” in the warning and then “Run anyway”.</li>
   </ol>
 </section>
