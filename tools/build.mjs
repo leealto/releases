@@ -94,15 +94,15 @@ function homePage(lang) {
         <a class="pick" href="${a.id}/#${key}"><b>${name}</b> <span${live}>${v}</span> <em>${p.testing ? t(p.testing) : T("설치", "Install")}</em></a>`;
   };
   return page(c, {
-    title: T("alto의 무료 앱 | Windows·Android", "Free apps by alto | Windows and Android"),
+    title: T("alto의 앱 다운로드", "alto's App Downloads"),
     description: T("개인 개발자 alto가 만들어 무료로 배포하는 Windows·Android 앱입니다. 필요한 앱만 버전별로 설치할 수 있습니다.",
                    "Free Windows and Android apps made by alto, an independent developer. Install only the apps and versions you need."),
     connect: "https://api.github.com",
     body: `
 <section class="hero">
-  <h1>${T("개인이 개발하고<br>무료로 배포하는 앱", "Independently made,<br>free to use")}</h1>
-  <p>${T("개발자 alto의 개인 배포 페이지입니다. 직접 사용하려고 만든 앱을 상업적 목적 없이 공개합니다. 필요한 앱만 선택하여 설치하시기 바랍니다.",
-         "This is the personal download page of alto, an independent developer. I built these apps for my own use and share them without commercial purpose. Install only the ones you need.")}</p>
+  <h1>${T("alto의 앱 다운로드", "alto's App Downloads")}</h1>
+  <p>${T("개발자 alto의 개인 배포 페이지입니다. 직접 사용하려고 만든 앱을 상업적 목적 없이 무료로 공개합니다. 필요한 앱만 선택하여 설치하시기 바랍니다.",
+         "This is the personal download page of alto, an independent developer. I built these apps for my own use and share them free of charge, without commercial purpose. Install only the ones you need.")}</p>
 </section>
 
 <section class="facts" aria-label="${T("신뢰할 수 있는 근거", "Why you can trust these apps")}">
@@ -213,7 +213,7 @@ ${w.history.slice(SHOWN).map(item).join("\n")}
 
   const store = w && w.kind === "store" ? "Microsoft Store, Google Play" : "Google Play";
   return page(c, {
-    title: `${a.name} | ${T("alto의 무료 앱", "Free apps by alto")}`,
+    title: `${a.name} | ${T("alto의 앱 다운로드", "alto's App Downloads")}`,
     description: `${a.name}: ${a.tagline[lang === "ko" ? 0 : 1]}. ${a.summary[lang === "ko" ? 0 : 1]}`,
     connect: (w && w.tag) || (d && d.tag) ? "https://api.github.com" : null,
     body: `
@@ -264,7 +264,7 @@ function aboutPage(lang) {
   const cell = (label, v) => `<td data-label="${label}">${v}</td>`;
   const L = { data: T("수집하는 정보", "Data collected"), net: T("인터넷 사용", "Internet use"), doc: T("처리방침", "Policy") };
   return page(c, {
-    title: T("배포 원칙 | alto의 무료 앱", "About | Free apps by alto"),
+    title: T("배포 원칙 | alto의 앱 다운로드", "About | alto's App Downloads"),
     description: T("alto 앱의 무료 운영 방침, 앱별 개인정보 처리 내용, 배포처, 파일 검증 방법을 안내합니다.", "How alto's apps are funded, what data each one stores, where they are released and how to verify the files."),
     body: `
 <section class="hero small">
@@ -327,7 +327,7 @@ function supportPage(lang) {
   const c = context(lang, "support/");
   const { T } = c;
   return page(c, {
-    title: T("문의 | alto의 무료 앱", "Contact | Free apps by alto"),
+    title: T("문의 | alto의 앱 다운로드", "Contact | alto's App Downloads"),
     description: T("alto 앱에 관한 문의와 의견을 이메일 또는 익명 양식으로 보낼 수 있습니다.", "Contact alto by email or send anonymous feedback about the apps."),
     connect: "https://docs.google.com",
     body: `
