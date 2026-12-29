@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- tools/build.mjs가 만든 파일입니다. 직접 고치지 말고 tools/content.mjs나 tools/build.mjs를 고친 뒤 다시 만드세요. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 이 페이지에 필요한 곳으로만 한정 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="64x64" href="../../icons/alto-tab.png">
+<title>Contact | Free apps by alto</title>
+<meta name="description" content="Contact alto by email or send anonymous feedback about the apps.">
+<link rel="canonical" href="https://leealto.github.io/releases/en/support/">
+<link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/support/">
+<link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/support/">
+<link rel="preload" href="../../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=b65ff4e0">
+<script src="../../app.js?v=341a8666" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="alto apps">alto<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="../">Apps</a>
+    <a href="../about/">About</a>
+    <a href="../support/" aria-current="page">Contact</a>
+  </nav>
+  <a class="lang" href="../../support/" hreflang="ko" lang="ko">한국어</a>
+</header>
+<main>
+<section class="hero small">
+  <h1>Contact</h1>
+  <p>Send bug reports and feature requests here. I can't reply in real time, but I will work them into updates as quickly as I can.</p>
+</section>
+
+<section>
+  <h2>Email</h2>
+  <p><a class="mail" href="mailto:devalto9@gmail.com">devalto9@gmail.com</a></p>
+</section>
+
+<section>
+  <h2>Anonymous feedback</h2>
+  <p class="sub">No sign-in needed, and what you send is not made public.</p>
+  <noscript><p>This form needs JavaScript. Please use the email address above.</p></noscript>
+  <form id="fb-form" hidden>
+    <fieldset>
+      <legend>App <small>(choose one or more)</small></legend>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosMEMO"> altosMEMO</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosPDF"> altosPDF</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosSNAP"> altosSNAP</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosTimer"> altosTimer</label>
+    </fieldset>
+    <label for="fb-body">Message</label>
+    <textarea id="fb-body" required maxlength="5000" placeholder="Describe the problem or the feature you would like."></textarea>
+    <label for="fb-email">Email for a reply <small>(optional)</small></label>
+    <input type="email" id="fb-email" autocomplete="email" aria-describedby="fb-email-note">
+    <p class="note" id="fb-email-note">Used only to reply to you, and never made public.</p>
+    <input type="text" id="fb-trap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="fb-send">Send</button>
+    <p id="fb-result" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <p>A non-commercial download site run by alto, an independent developer.</p>
+  <p><a href="mailto:devalto9@gmail.com">devalto9@gmail.com</a><a href="https://github.com/leealto/releases/releases">GitHub releases</a></p>
+</footer>
+</body>
+</html>

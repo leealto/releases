@@ -1,97 +1,105 @@
 <!doctype html>
+<!-- tools/build.mjs가 만든 파일입니다. 직접 고치지 말고 tools/content.mjs나 tools/build.mjs를 고친 뒤 다시 만드세요. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 GitHub API(릴리스 목록)와 Google 설문지(요구사항 보내기)로만 한정 -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com https://docs.google.com; form-action 'self'; base-uri 'none'">
+<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 이 페이지에 필요한 곳으로만 한정 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://api.github.com; form-action 'self'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" type="image/png" sizes="64x64" href="../icons/alto-tab.png">
-<title>alto's App Downloads</title>
-<meta name="description" content="Download the latest versions of the Windows PC and Android apps made by alto.">
-<link rel="preload" href="../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../style.css?v=10">
+<title>Free apps by alto | Windows and Android</title>
+<meta name="description" content="Free Windows and Android apps made by alto, an independent developer. Install only the apps and versions you need.">
+<link rel="canonical" href="https://leealto.github.io/releases/en/">
 <link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/">
 <link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/">
+<link rel="preload" href="../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=b65ff4e0">
+<script src="../app.js?v=341a8666" defer></script>
 </head>
 <body>
+<header class="top">
+  <a class="brand" href="./" aria-label="alto apps">alto<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="./" aria-current="page">Apps</a>
+    <a href="./about/">About</a>
+    <a href="./support/">Contact</a>
+  </nav>
+  <a class="lang" href="../" hreflang="ko" lang="ko">한국어</a>
+</header>
 <main>
-  <header class="top">
-    <span class="brand">alto<span>.</span></span>
-    <nav class="lang-switch" aria-label="언어 / Language">
-      <a href="../" hreflang="ko" lang="ko">한국어</a><a href="./" aria-current="page" hreflang="en">English</a>
-    </nav>
-  </header>
+<section class="hero">
+  <h1>Independently made,<br>free to use</h1>
+  <p>This is the personal download page of alto, an independent developer. I built these apps for my own use and share them without commercial purpose. Install only the ones you need.</p>
+</section>
 
-  <section class="hero">
-    <h1>alto's App Downloads</h1>
-  </section>
-  <p class="download-note">The PC downloads of altosPDF and altosSNAP are unsigned, so Windows may warn you about an unknown publisher. Check the source before running any file.</p>
-  <div id="apps"><p class="status">Loading the latest versions…</p></div>
-  <noscript><p class="status">This page needs JavaScript. You can download the apps directly from the <a href="https://github.com/leealto/releases/releases">GitHub releases list</a>.</p></noscript>
+<section class="facts" aria-label="Why you can trust these apps">
+  <dl>
+    <div><dt>Completely free</dt><dd>No ads, no payments, no paid features.</dd></div>
+    <div><dt>Minimal data</dt><dd>altosPDF, altosSNAP and altosTimer collect no personal information. altosMEMO stores only what sign-in and sync require.</dd></div>
+    <div><dt>Official sources</dt><dd>Released only through Microsoft Store, Google Play and GitHub.</dd></div>
+    <div><dt>Verifiable files</dt><dd>Every direct download is published with its SHA-256 value.</dd></div>
+  </dl>
+  <a href="about/">How I release apps and handle data</a>
+</section>
 
-  <details class="intro"><summary>About these apps</summary>
-    <p class="lead">This is where alto's Windows PC and Android apps are shared. I built these apps because I wasn't satisfied with existing commercial apps, and my basic stance is to share them non-commercially.</p>
-    <p class="sub">I plan to keep them free, though I may reconsider for apps that use the cloud, such as altosMEMO, if the number of users grows. The icon designs, concepts, screen layouts and system designs of all these apps are my own creations. You are free to share them, but commercial use is not allowed.</p>
-
-
-  <ul class="pillars">
+<section id="apps">
+  <h2>Apps</h2>
+  <p class="sub">Choose your system to go to that version's installation page.</p>
+  <ul class="apps">
     <li>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>
-      <b>NO installation</b>
-      <span>For altosPDF and altosSNAP, the file you download is the program itself. The PC version of altosMEMO is installed from Microsoft Store. I personally dislike installers that leave messy leftovers behind.</span>
+      <img class="thumb" src="../shots/en/thumb-altosmemo.webp" alt="" width="640" height="400">
+      <div class="about">
+        <h3><img src="../icons/altosmemo.svg?v=gradient1" alt="" width="36" height="36"><a href="altosmemo/">altosMEMO</a></h3>
+        <p class="tagline">Notes that sync between your PC and phone</p>
+        <p>Related notes link to each other by title, and on a PC you can pin any note to your desktop as a sticky note.</p>
+      </div>
+      <div class="picks">
+        <a class="pick" href="altosmemo/#windows"><b>Windows</b> <span>1.0.0</span> <em>Install</em></a>
+        <a class="pick" href="altosmemo/#android"><b>Android</b> <span>0.4.3</span> <em>Install</em></a>
+      </div>
     </li>
     <li>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>
-      <b>NO ads</b>
-      <span>There are no ads or commercial gimmicks of any kind.</span>
+      <img class="thumb" src="../shots/en/thumb-altospdf.webp" alt="" width="640" height="400">
+      <div class="about">
+        <h3><img src="../icons/altospdf.svg?v=gradient1" alt="" width="36" height="36"><a href="altospdf/">altosPDF</a></h3>
+        <p class="tagline">PDF viewer and editor</p>
+        <p>Edit text and rearrange pages on Windows. The Android version is for reading.</p>
+      </div>
+      <div class="picks">
+        <a class="pick" href="altospdf/#windows"><b>Windows</b> <span data-live="altospdf" data-file="altosPDF.exe" data-v="1.12.0">1.12.0</span> <em>Install</em></a>
+        <a class="pick" href="altospdf/#android"><b>Android</b> <span>1.2.11</span> <em>Install</em></a>
+      </div>
     </li>
     <li>
-      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
-      <b>NO data collection</b>
-      <span>Nothing is collected from your system. Apps that require a sign-in collect only your email address.</span>
+      <img class="thumb" src="../shots/en/thumb-altossnap.webp" alt="" width="640" height="400">
+      <div class="about">
+        <h3><img src="../icons/winsnaplayout.svg?v=gradient1" alt="" width="36" height="36"><a href="altossnap/">altosSNAP</a></h3>
+        <p class="tagline">Save and restore window layouts</p>
+        <p>Save up to nine arrangements of your windows and bring any of them back with a shortcut.</p>
+      </div>
+      <div class="picks">
+        <a class="pick" href="altossnap/#windows"><b>Windows</b> <span data-live="winsnaplayout" data-file="altosSNAP.exe" data-v="0.6.0">0.6.0</span> <em>Install</em></a>
+      </div>
+    </li>
+    <li>
+      <img class="thumb" src="../shots/en/thumb-altostimer.webp" alt="" width="640" height="400">
+      <div class="about">
+        <h3><img src="../icons/altostimer.svg?v=gradient1" alt="" width="36" height="36"><a href="altostimer/">altosTimer</a></h3>
+        <p class="tagline">A timer that runs up to five steps in a row</p>
+        <p>Guides you through cooking, work or exercise step by step. It is in closed testing before its public release.</p>
+      </div>
+      <div class="picks">
+        <a class="pick" href="altostimer/#android"><b>Android</b> <span data-live="altostimer" data-v="1.0.1">1.0.1</span> <em>Closed test</em></a>
+      </div>
     </li>
   </ul>
-
-  </details>
-  <div class="bottom">
-    <section class="contact">
-      <h2 class="section">Contact</h2>
-      <p class="note">If you run into a problem, please send feedback by email or through the request form. I can't respond in real time, but I'll update as quickly as I can.</p>
-      <p><a class="mail" href="mailto:devalto9@gmail.com">devalto9@gmail.com</a></p>
-    </section>
-
-    <section class="fb-section">
-      <h2 class="section">Send a request</h2>
-      <p class="note">You can send fixes or feature requests anonymously, without signing in. What you send is not made public.</p>
-      <div id="fb-box">
-        <p class="status" id="fb-soon">Coming soon. Until then, please use the contact above.</p>
-        <form id="fb-form" hidden>
-          <fieldset class="field" id="fb-apps">
-            <legend>Which app? <small>(you can choose more than one)</small></legend>
-            <label class="check"><input type="checkbox" name="fb-app" value="altosMEMO"> altosMEMO</label>
-            <label class="check"><input type="checkbox" name="fb-app" value="altosPDF"> altosPDF</label>
-            <label class="check"><input type="checkbox" name="fb-app" value="altosSNAP"> altosSNAP</label>
-            <label class="check"><input type="checkbox" name="fb-app" value="altosTimer"> altosTimer</label>
-          </fieldset>
-          <div class="field">
-            <label for="fb-body">Request</label>
-            <textarea id="fb-body" required maxlength="5000" placeholder="Describe what should be fixed or what you'd like to see. The more specific, the better."></textarea>
-          </div>
-          <div class="field">
-            <label for="fb-email">Email for a reply <small>(optional)</small></label>
-            <input type="email" id="fb-email" autocomplete="email">
-          </div>
-          <input type="text" id="fb-trap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <p class="note">Your email is used only to reply to you. It is never made public or used for anything else.</p>
-          <button type="submit" id="fb-send">Send</button>
-          <p class="status" id="fb-result" role="status"></p>
-        </form>
-      </div>
-    </section>
-  </div>
+</section>
 </main>
-<script src="../app.js?v=13"></script>
+<footer>
+  <p>A non-commercial download site run by alto, an independent developer.</p>
+  <p><a href="mailto:devalto9@gmail.com">devalto9@gmail.com</a><a href="https://github.com/leealto/releases/releases">GitHub releases</a></p>
+</footer>
 </body>
 </html>

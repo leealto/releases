@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- tools/build.mjs가 만든 파일입니다. 직접 고치지 말고 tools/content.mjs나 tools/build.mjs를 고친 뒤 다시 만드세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 이 페이지에 필요한 곳으로만 한정 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src https://docs.google.com; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="64x64" href="../icons/alto-tab.png">
+<title>문의 | alto의 무료 앱</title>
+<meta name="description" content="alto 앱에 관한 문의와 의견을 이메일 또는 익명 양식으로 보낼 수 있습니다.">
+<link rel="canonical" href="https://leealto.github.io/releases/support/">
+<link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/support/">
+<link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/support/">
+<link rel="preload" href="../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../style.css?v=b65ff4e0">
+<script src="../app.js?v=341a8666" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="alto 앱 목록">alto<span>.</span></a>
+  <nav aria-label="주 메뉴">
+    <a href="../">앱 목록</a>
+    <a href="../about/">배포 원칙</a>
+    <a href="../support/" aria-current="page">문의</a>
+  </nav>
+  <a class="lang" href="../en/support/" hreflang="en" lang="en">English</a>
+</header>
+<main>
+<section class="hero small">
+  <h1>문의</h1>
+  <p>오류 신고와 기능 요청을 받습니다. 실시간 답변은 어렵지만 가능한 한 신속하게 업데이트에 반영하겠습니다.</p>
+</section>
+
+<section>
+  <h2>이메일</h2>
+  <p><a class="mail" href="mailto:devalto9@gmail.com">devalto9@gmail.com</a></p>
+</section>
+
+<section>
+  <h2>익명 의견</h2>
+  <p class="sub">로그인 없이 보낼 수 있으며 내용은 공개되지 않습니다.</p>
+  <noscript><p>이 양식은 JavaScript가 필요합니다. 위 이메일로 보내 주시기 바랍니다.</p></noscript>
+  <form id="fb-form" hidden>
+    <fieldset>
+      <legend>대상 앱 <small>(복수 선택 가능)</small></legend>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosMEMO"> altosMEMO</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosPDF"> altosPDF</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosSNAP"> altosSNAP</label>
+      <label class="check"><input type="checkbox" name="fb-app" value="altosTimer"> altosTimer</label>
+    </fieldset>
+    <label for="fb-body">내용</label>
+    <textarea id="fb-body" required maxlength="5000" placeholder="발생한 문제나 필요한 기능을 구체적으로 작성해 주시기 바랍니다."></textarea>
+    <label for="fb-email">회신 이메일 <small>(선택)</small></label>
+    <input type="email" id="fb-email" autocomplete="email" aria-describedby="fb-email-note">
+    <p class="note" id="fb-email-note">회신 용도로만 사용하며 공개하지 않습니다.</p>
+    <input type="text" id="fb-trap" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" type="submit" id="fb-send">보내기</button>
+    <p id="fb-result" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>
+  <p>개인 개발자 alto가 운영하는 비상업 배포 페이지입니다.</p>
+  <p><a href="mailto:devalto9@gmail.com">devalto9@gmail.com</a><a href="https://github.com/leealto/releases/releases">GitHub 배포 목록</a></p>
+</footer>
+</body>
+</html>

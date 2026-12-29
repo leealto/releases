@@ -7,10 +7,34 @@ PC용 버전은 설치 없이 다운로드하고 실행하면 바로 실행되�
 ## 다운로드 페이지
 
 - [alto의 앱 다운로드](https://leealto.github.io/releases/) · [English](https://leealto.github.io/releases/en/)
-- 한국어(`index.html`)와 영어(`en/index.html`)는 스타일(`style.css`)과 스크립트(`app.js`)를 함께 씁니다. 앱 소개나 문구를 바꾸면 두 언어를 함께 고칩니다(`app.js`의 문구는 `T("한국어", "English")`).
 
-- 카드 탭과 기기별 대표 이미지(1~3장)는 `app.js`의 `showcases`에서 관리합니다. 숫자는 기존 WebP 번호이며, PNG 파일은 두 언어 폴더에 같은 이름으로 넣고 `captions`에 제목을 등록합니다. `sync`는 실제로 연동되는 앱에만 지정합니다. Windows 다운로드는 GitHub 릴리스의 최신 파일을 사용합니다. 단, `store`가 있는 앱(altosMEMO)은 Microsoft Store로 연결하며, 스토어에 새 판이 공개되면 `store.version`을 갱신합니다.
-- 앱 카드의 휴대폰 화면 이미지는 `shots/ko`, `shots/en`에 있습니다(`앱id-번호.webp` 720×1280, 섬네일 `앱id-번호-s.webp` 240×427). 바꾸면 `app.js`의 `shots` 제목도 순서에 맞춥니다. altosSNAP(`winsnaplayout-번호`)은 PC용 가로 이미지(1920×1200, 섬네일 480×300)입니다.
-- Windows와 Android를 함께 배포하는 앱은 Google Play 게시 확인 후 `app.js`의 `mobile.version`을 갱신하고 두 언어 HTML의 스크립트 버전도 함께 올립니다. Windows 용량은 릴리스 파일 크기이며 Play 용량은 일반폰 기준 예상 다운로드 크기입니다. 새 버전은 Play Console의 앱 크기 보고서(ARMv8, XXXHDPI)를 확인해 `phoneSizes`에 앱 ID와 버전별로 추가합니다. 등록하지 않은 버전에는 이전 용량이 표시되지 않습니다.
-- Windows와 Play 전용 앱의 버전은 릴리스 태그(`앱id-vX.Y.Z`)에서 자동으로 읽습니다. Play로만 배포하는 altosTimer는 새 버전을 낼 때 파일 없이 태그만 올립니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`
-- 앱별 최신판을 내려받고, 로그인 없이 익명으로 요구사항을 보낼 수 있습니다.
+| 주소 | 내용 |
+|---|---|
+| `/` | 소개, 신뢰 근거, 앱 목록 |
+| `/altosmemo/`, `/altospdf/`, `/altossnap/`, `/altostimer/` | 앱별 설치(Windows·Android), 기능, 화면, 버전 기록 |
+| `/about/` | 무료 운영 방침, 앱별 개인정보 처리, 배포처, 파일 검증 방법 |
+| `/support/` | 이메일, 익명 의견 양식 |
+
+영어 페이지는 같은 구조로 `/en/` 아래에 있습니다. 개인정보처리방침과 계정 삭제 안내(`altosmemo/`, `altospdf/`, `altospdf-mobile/`, `altostimer/`의 다른 HTML)는 스토어에 등록된 주소이므로 옮기거나 지우지 않습니다.
+
+### 고치는 방법
+
+`index.html` 파일들은 직접 고치지 않습니다. 문구와 버전은 `tools/content.mjs`, 페이지 구조는 `tools/build.mjs`에서 고친 뒤 저장소 폴더에서 아래 명령을 실행하면 한국어·영어 페이지 14개가 함께 다시 만들어집니다(Node.js만 필요). `style.css`나 `app.js`를 고친 뒤에도 실행해야 방문자의 브라우저가 새 파일을 받습니다.
+
+```
+node tools/build.mjs
+```
+
+### 새 버전을 낼 때
+
+- **Windows 파일로 배포하는 앱(altosPDF, altosSNAP)**: GitHub 릴리스(`앱id-vX.Y.Z`)를 올리면 페이지가 버전, 날짜, 용량, SHA-256, 버전 기록을 자동으로 반영합니다. 한국어 변경 내용은 릴리스 설명에서 `- `로 시작하는 줄을 읽습니다. 영어 변경 내용까지 보이려면 `content.mjs`의 `history` 맨 앞에 추가합니다.
+- **Microsoft Store로 배포하는 앱(altosMEMO)**: 스토어에 공개된 뒤 `windows.version`을 고칩니다. 앱을 파일 배포에서 스토어로 옮길 때는 `windows` 항목을 altosMEMO와 같은 `kind: "store"` 형식으로 바꿉니다.
+- **Google Play로 배포하는 앱**: Play에 공개된 뒤 `android.version`과 `size`를 고칩니다. 용량은 Play Console의 앱 크기 보고서(ARMv8, XXXHDPI)의 일반 스마트폰 기준 예상 다운로드 크기입니다.
+- **altosTimer**: 새 버전을 낼 때 파일 없이 태그만 올리면 버전이 자동으로 바뀝니다: `gh release create altostimer-vX.Y.Z -R leealto/releases --latest=false --title "altosTimer X.Y.Z" --notes "변경 내용"`. 정식 출시되면 `testing` 줄과 비공개 테스트 안내 문구를 지웁니다.
+- **새 앱**: 자동으로 나타나지 않습니다. `content.mjs`의 `APPS`와 `PRIVACY`에 항목을 추가합니다.
+- GitHub에서 릴리스를 삭제하면 버전 기록에서도 자동으로 빠집니다.
+
+### 이미지
+
+- 앱 화면은 `shots/ko`, `shots/en`에 같은 이름으로 넣고 `content.mjs`의 `shots`에 등록합니다. 원본(`이름.webp` 또는 `.png`)과 작은 이미지(`이름-s.webp`)가 한 쌍입니다.
+- 홈의 앱 목록 이미지는 `thumb-앱id.webp`(640×400)입니다.

@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- tools/build.mjs가 만든 파일입니다. 직접 고치지 말고 tools/content.mjs나 tools/build.mjs를 고친 뒤 다시 만드세요. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- 보안: 이 사이트의 스크립트·글꼴만 쓰고, 통신은 이 페이지에 필요한 곳으로만 한정 -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" type="image/png" sizes="64x64" href="../../icons/alto-tab.png">
+<title>About | Free apps by alto</title>
+<meta name="description" content="How alto's apps are funded, what data each one stores, where they are released and how to verify the files.">
+<link rel="canonical" href="https://leealto.github.io/releases/en/about/">
+<link rel="alternate" hreflang="ko" href="https://leealto.github.io/releases/about/">
+<link rel="alternate" hreflang="en" href="https://leealto.github.io/releases/en/about/">
+<link rel="preload" href="../../fonts/Paperlogy-8ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fonts/NotoSansKR.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css?v=b65ff4e0">
+<script src="../../app.js?v=341a8666" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="../" aria-label="alto apps">alto<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="../">Apps</a>
+    <a href="../about/" aria-current="page">About</a>
+    <a href="../support/">Contact</a>
+  </nav>
+  <a class="lang" href="../../about/" hreflang="ko" lang="ko">한국어</a>
+</header>
+<main>
+<section class="hero small">
+  <h1>About these apps</h1>
+  <p>alto is an independent developer. Existing commercial apps fell short, so I built the ones I needed and share them non-commercially.</p>
+</section>
+
+<section>
+  <h2>Free of charge</h2>
+  <p>Every app is free, with no ads or paid features, and I plan to keep it that way. altosMEMO relies on a cloud service, so I may have to reconsider how it runs if the number of users grows a great deal.</p>
+</section>
+
+<section>
+  <h2>Terms of use</h2>
+  <p>You may use and share the apps freely, but commercial use is not allowed. The icons, concepts, screens and system design of every app are alto's original work.</p>
+</section>
+
+<section id="privacy">
+  <h2>Data handling by app</h2>
+  <table>
+    <thead><tr><th scope="col">App</th><th scope="col">Data collected</th><th scope="col">Internet use</th><th scope="col">Policy</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">altosMEMO</th><td data-label="Data collected">Account details (email, plus name and profile photo address with Google sign-in), your notes and app settings</td><td data-label="Internet use">Sign-in and note sync</td><td data-label="Policy"><a href="../../altosmemo/privacy-policy.html" aria-label="altosMEMO privacy policy">Read</a></td></tr>
+      <tr><th scope="row">altosPDF Windows</th><td data-label="Data collected">None</td><td data-label="Internet use">Update checks (can be turned off)</td><td data-label="Policy"><a href="../../altospdf/windows-privacy-policy.html" aria-label="altosPDF Windows privacy policy">Read</a></td></tr>
+      <tr><th scope="row">altosPDF Android</th><td data-label="Data collected">None</td><td data-label="Internet use">No internet permission</td><td data-label="Policy"><a href="../../altospdf-mobile/privacy-policy.html" aria-label="altosPDF Android privacy policy">Read</a></td></tr>
+      <tr><th scope="row">altosSNAP</th><td data-label="Data collected">None</td><td data-label="Internet use">Update checks</td><td data-label="Policy">Not applicable</td></tr>
+      <tr><th scope="row">altosTimer</th><td data-label="Data collected">None</td><td data-label="Internet use">No internet permission</td><td data-label="Policy"><a href="../../altostimer/privacy-policy.html" aria-label="altosTimer privacy policy">Read</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="sources">
+  <h2>Where the apps are released</h2>
+  <table>
+    <thead><tr><th scope="col">App</th><th scope="col">Windows</th><th scope="col">Android</th></tr></thead>
+    <tbody>
+      <tr><th scope="row"><a href="../altosmemo/">altosMEMO</a></th><td data-label="Windows">Microsoft Store</td><td data-label="Android">Google Play</td></tr>
+      <tr><th scope="row"><a href="../altospdf/">altosPDF</a></th><td data-label="Windows">GitHub</td><td data-label="Android">Google Play</td></tr>
+      <tr><th scope="row"><a href="../altossnap/">altosSNAP</a></th><td data-label="Windows">GitHub</td><td data-label="Android">None</td></tr>
+      <tr><th scope="row"><a href="../altostimer/">altosTimer</a></th><td data-label="Windows">None</td><td data-label="Android">Google Play (Closed test)</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="warning">
+  <h2>The Windows warning and verifying files</h2>
+  <p>The Windows files for altosPDF and altosSNAP do not carry a publisher signature, which requires a paid certificate. Windows may therefore show a “Windows protected your PC” message the first time you run them. Check the file as follows before running it.</p>
+  <ol class="steps">
+    <li>Make sure you downloaded the file from an app page on this site.</li>
+    <li>Open PowerShell in the folder that contains the file and run one of these commands.
+      <pre><code>Get-FileHash .\altosPDF.exe</code></pre>
+      <pre><code>Get-FileHash .\altosSNAP.exe</code></pre>
+    </li>
+    <li>Compare the result with the SHA-256 value in the app's version history (<a href="../altospdf/#history">altosPDF</a>, <a href="../altossnap/#history">altosSNAP</a>). If they do not match, do not run the file.</li>
+    <li>If they match, select “More info” in the warning and then “Run anyway”.</li>
+  </ol>
+</section>
+</main>
+<footer>
+  <p>A non-commercial download site run by alto, an independent developer.</p>
+  <p><a href="mailto:devalto9@gmail.com">devalto9@gmail.com</a><a href="https://github.com/leealto/releases/releases">GitHub releases</a></p>
+</footer>
+</body>
+</html>
