@@ -18,10 +18,11 @@
   // 「앱id-번호-s.webp」(섬네일 240×427)이고, 제목 순서가 번호 순서입니다. 원본은 각 앱 저장소 store 폴더의 폰용 스토어 이미지입니다.
   var APPS = [
     { id: "altosmemo",       name: "altosMEMO",       icon: "icons/altosmemo.svg?v=gradient1",     color: "#DC1784", dark: "#E972B4",
-      desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 설치가 필요 없으며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
-                "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. The PC version needs no installation, and you can pin memos to your desktop like sticky notes."),
+      desc: T("Windows PC와 Android 기기에서 동기화되는 메모 앱입니다. PC와 폰 어디서 수정하든 실시간으로 동기화 됩니다. 메모 별로 비밀번호를 걸 수도 있고, 인터넷이 끊겨도 기기에 저장해 두었다가 연결되면 동기화됩니다. PC 버전은 Microsoft Store에서 설치하며, 메모를 바탕화면에 스티키 메모처럼 붙여놓을 수도 있습니다.",
+                "A memo app that syncs between Windows PCs and Android devices. Whether you edit on your PC or your phone, changes sync in real time. You can lock individual memos with a password, and when you are offline, memos are saved on the device and synced once you reconnect. Install the PC version from Microsoft Store, and pin memos to your desktop like sticky notes."),
       shots: T(["메모끼리 저절로 연결", "제목만 써도 척척 이어져요", "내 손으로 쓱쓱 꾸며요", "글씨도 내 취향대로", "탭마다 고르는 16가지 색", "PC에서 쓰고 폰에서 이어서", "메모 하나도 앱 전체도 잠금", "밤에도 편하게, 검색은 빠르게"],
                ["Notes link on their own", "Type a title, get a link", "Make it your own", "Type in your style", "16 colors for your tabs", "Start on PC, finish on phone", "Lock one note or the whole app", "Easy at night, quick to search"]),
+      store: { id: "9NKQLM8GFXBJ", version: "1.0.0" },   // PC판은 Microsoft Store로만 배포(릴리스 파일은 보여 주지 않음)
       mobile: { version: "0.4.3", play: "com.leealto.altosmemo", search: "altosMEMO",
         desc: T("Android 휴대폰용 altosMEMO입니다. PC 버전과 같은 계정(구글 또는 이메일)으로 로그인하면 PC와 폰의 메모가 바로 동기화됩니다. 메모 제목이나 연결 단어로 메모끼리 이어지고, 비밀번호로 잠근 메모는 지문이나 화면 잠금으로 열 수 있습니다. 광고는 없습니다.",
                 "altosMEMO for Android phones. Sign in with the same account as the PC version (Google or email) and your memos sync between your PC and phone right away. Memos link to each other by title or linked words, and you can open password-locked memos with your fingerprint or screen lock. No ads.") } },
@@ -260,7 +261,10 @@
     const metadata = el("div", "release-info");
     const pcVersion = el("span", "ver");
     const phoneVersion = el("span", "ver");
-    if (version && !info.playOnly) {
+    if (info.store) {
+      pcVersion.textContent = "Windows v" + info.store.version;
+      metadata.appendChild(pcVersion);
+    } else if (version && !info.playOnly) {
       const size = files.length === 1 && sizeText(files[0].size);
       pcVersion.textContent = (showcases[info.id] ? "Windows " : "") + "v" + version + (size ? " · " + size : "");
       metadata.appendChild(pcVersion);
@@ -469,7 +473,7 @@
 
     ids.forEach(function (id) {
       var info = APPS.filter(function (a) { return a.id === id; })[0] || { id: id, name: id, desc: "" };
-      var it = latest[id];
+      var it = info.store ? null : latest[id];   // Microsoft Store로 배포하는 앱은 릴리스 파일을 쓰지 않음
       var files = it ? it.r.assets.filter(usable) : [];
       if (id === "winsnaplayout") {
         var executable = files.filter(function (asset) { return asset.name === "altosSNAP.exe"; });
@@ -493,7 +497,7 @@
       var title = el("div", "app-title");
       title.appendChild(el("h3", null, info.name));
       // 플랫폼 꼬리표: 받을 파일의 종류(Windows 등)와, 모바일 버전이 있으면 Android
-      var tags = [];
+      var tags = info.store ? ["Windows"] : [];
       files.forEach(function (a) {
         var k = kindOf(a.name);
         if (k && k.indexOf("Windows") === 0) k = "Windows";
@@ -507,7 +511,16 @@
       var links = el("div", "links");
       var msg = el("p", "dl-msg");
       msg.setAttribute("role", "status");
-      if (!it && !info.mobile) {   // 모바일 전용 앱은 「준비 중」 대신 모바일 단추만 보여 줌
+      if (info.store) {
+        var ms = el("a", "btn-main");
+        ms.href = "https://apps.microsoft.com/detail/" + encodeURIComponent(info.store.id);
+        ms.target = "_blank";
+        ms.rel = "noopener";
+        ms.appendChild(icon(ICON_DOWN));
+        ms.appendChild(document.createTextNode("Microsoft Store"));
+        links.appendChild(ms);
+      }
+      if (!it && !info.mobile && !info.store) {   // 모바일 전용 앱은 「준비 중」 대신 모바일 단추만 보여 줌
         links.appendChild(el("span", "soon", T("준비 중", "Coming soon")));
       }
       files.forEach(function (a) {
