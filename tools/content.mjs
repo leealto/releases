@@ -69,10 +69,10 @@ export const APPS = [
     summary: ["Windows 버전에서는 본문 수정과 페이지 편집까지 가능하며, Android 버전은 열람 전용입니다.",
               "Edit text and rearrange pages on Windows. The Android version is for reading."],
     windows: {
-      kind: "store", version: "1.12.0", url: MS_STORE + "9MXWLNJFTJ81",
+      kind: "store", version: "1.13.0", url: MS_STORE + "9MXWLNJFTJ81",
       needs: ["Windows 10(버전 1809 이상), Windows 11 (64비트)", "Windows 10 (version 1809 or later) and Windows 11, 64-bit"],
-      note: ["설치와 업데이트는 Microsoft Store가 처리합니다. GitHub에서 내려받은 이전 실행 파일은 더 이상 업데이트되지 않으므로, 앱 설정에서 「Windows 통합 제거」를 누르고 파일을 삭제한 후 Store 버전을 설치하시기 바랍니다.",
-             "Microsoft Store handles installation and updates. The older file downloaded from GitHub no longer receives updates: remove the Windows integration in its settings, delete the file, then install the Store version."],
+      note: ["설치와 업데이트는 Microsoft Store가 처리합니다. GitHub 배포는 종료되어 이전 실행 파일(1.12.0 이하)은 더 이상 업데이트되지 않으므로, 앱 설정에서 「Windows 통합 제거」를 누르고 파일을 삭제한 후 Store 버전을 설치하시기 바랍니다.",
+             "Microsoft Store handles installation and updates. GitHub downloads have ended, so the older file (1.12.0 and earlier) no longer receives updates: remove the Windows integration in its settings, delete the file, then install the Store version."],
     },
     android: {
       version: "1.2.11", size: "12.8", url: GOOGLE_PLAY + "com.leealto.altospdf", qr: "qr/altospdf-play.svg",
@@ -84,6 +84,7 @@ export const APPS = [
         [["본문 수정", "Edit text"], ["원본 파일이 없어도 PDF 본문의 글자를 수정하거나 새 글자를 삽입합니다. PDF 제작 방식에 따라 수정이 제한되는 문서도 있습니다.", "Change existing text or insert new text, even without the original file. Some PDFs cannot be edited because of how they were made."]],
         [["페이지 편집", "Arrange pages"], ["페이지의 순서 변경, 회전, 삭제, 추출이 가능하며 여러 문서를 병합하거나 분할합니다.", "Reorder, rotate, delete and extract pages, and merge or split documents."]],
         [["형광펜", "Highlight"], ["중요한 문장을 여러 색상으로 표시합니다.", "Mark important passages in several colors."]],
+        [["전체 화면 발표", "Full-screen presentation"], ["메뉴 없이 문서를 전체 화면으로 표시하며, 레이저 포인터와 검은 화면을 지원합니다.", "Show a document full screen without menus, with a laser pointer and a black screen when you need them."]],
         [["이미지 변환", "Images to PDF"], ["탐색기에서 이미지를 선택하여 하나의 PDF로 변환합니다.", "Select images in File Explorer and turn them into one PDF."]],
       ],
       android: [
