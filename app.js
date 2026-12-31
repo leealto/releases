@@ -122,6 +122,33 @@
   }
   if (document.querySelector("[data-live], .panel[data-tag], #history")) loadReleases().then(applyReleases).catch(() => {});
 
+  /* ── Microsoft Store 버전 반영 ──
+     Store의 공개 상품 정보에서 패키지 이름(이름_1.13.1.0_x64__게시자)의 버전을 읽어, HTML에 적힌 버전보다 새로우면 바꿉니다.
+     공식 문서가 없는 주소이므로 접속하지 못하거나 형식이 다르면 HTML에 적힌 내용이 그대로 남습니다. */
+  const STORE_INFO = "https://displaycatalog.mp.microsoft.com/v7.0/products?market=US&languages=en-US&bigIds=";
+  const STORE_CACHE = "alto-store:";
+  async function loadStore(ids) {
+    const key = STORE_CACHE + ids.join(",");
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(key));
+      if (saved && Date.now() - saved.at < 600000) return saved.found;
+    } catch (e) { /* 저장소를 쓸 수 없으면 새로 읽음 */ }
+    const res = await fetch(STORE_INFO + ids.join(","), { credentials: "omit", referrerPolicy: "no-referrer" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const found = {};
+    (await res.json()).Products.forEach(p => p.DisplaySkuAvailabilities.forEach(s => (s.Sku.Properties.Packages || []).forEach(k => {
+      const m = /_(\d+\.\d+\.\d+)\.\d+_/.exec(k.PackageFullName || "");
+      if (m && (!found[p.ProductId] || newer(m[1], found[p.ProductId]))) found[p.ProductId] = m[1];
+    })));
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), found })); } catch (e) { /* 무시 */ }
+    return found;
+  }
+  const inStore = [...document.querySelectorAll("[data-store]")];
+  if (inStore.length) loadStore([...new Set(inStore.map(e => e.dataset.store))]).then(found => inStore.forEach(e => {
+    const v = found[e.dataset.store];
+    if (v && newer(v, e.dataset.v)) e.textContent = v;
+  })).catch(() => {});
+
   /* ── 설치 칸 ── */
   document.querySelectorAll('[data-f="download"]').forEach(a => a.addEventListener("click", () => {
     a.parentElement.querySelector('[data-f="started"]').hidden = false;

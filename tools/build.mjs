@@ -29,6 +29,11 @@ function context(lang, path) {
   };
 }
 
+// 방문자의 브라우저가 최신 버전을 읽는 곳. 이 정보가 필요한 페이지에만 접속을 허용합니다.
+const GITHUB_API = "https://api.github.com", STORE_API = "https://displaycatalog.mp.microsoft.com";
+// Microsoft Store 앱의 버전 표시에 붙이는 제품 ID와 HTML에 적힌 버전(app.js가 읽음)
+const storeAttr = p => p.kind === "store" ? ` data-store="${p.url.split("/").pop()}" data-v="${p.version}"` : "";
+
 function page(c, { title, description, connect, body }) {
   const { T, root, home, path } = c;
   const other = c.lang === "ko" ? root + "en/" + path : root + path;
@@ -89,7 +94,7 @@ function homePage(lang) {
     const p = a[key];
     if (!p) return "";
     const v = p.version || p.history[0].v;
-    const live = p.tag ? ` data-live="${p.tag}"${p.file ? ` data-file="${p.file}"` : ""} data-v="${v}"` : "";
+    const live = p.tag ? ` data-live="${p.tag}"${p.file ? ` data-file="${p.file}"` : ""} data-v="${v}"` : storeAttr(p);
     return `
         <a class="pick" href="${a.id}/#${key}"><b>${name}</b> <span${live}>${v}</span> <em>${p.testing ? t(p.testing) : T("설치", "Install")}</em></a>`;
   };
@@ -97,7 +102,7 @@ function homePage(lang) {
     title: T("alto의 앱 다운로드", "alto's App Downloads"),
     description: T("개인 개발자 alto가 만들어 무료로 배포하는 Windows·Android 앱입니다. 필요한 앱만 버전별로 설치할 수 있습니다.",
                    "Free Windows and Android apps made by alto, an independent developer. Install only the apps and versions you need."),
-    connect: "https://api.github.com",
+    connect: [GITHUB_API, STORE_API].join(" "),
     body: `
 <section class="hero">
   <h1>${T("alto의 앱 다운로드", "alto's App Downloads")}</h1>
@@ -119,7 +124,7 @@ ${facts.map(([k, v]) => `    <div><dt>${k}</dt><dd>${v}</dd></div>`).join("\n")}
 ${APPS.map(a => `    <li>
       <img class="thumb" src="${root}shots/${lang}/thumb-${a.id}.webp" alt="" width="640" height="400">
       <div class="about">
-        <h3><img src="${root}${a.icon}" alt="" width="36" height="36"><a href="${a.id}/">${a.name}</a></h3>
+        <h3><img class="icon-${a.id}" src="${root}${a.icon}" alt="" width="36" height="36"><a href="${a.id}/">${a.name}</a></h3>
         <p class="tagline">${t(a.tagline)}</p>
         <p>${t(a.summary)}</p>
       </div>
@@ -144,7 +149,7 @@ function appPage(lang, a) {
     const v = latest ? latest.v : w.version;
     panels += `
   <article class="panel" id="windows"${latest ? ` data-tag="${w.tag}" data-file="${w.file}" data-v="${v}"` : ""}>
-    <h3>Windows <span data-f="version">${v}</span></h3>
+    <h3>Windows <span data-f="version"${storeAttr(w)}>${v}</span></h3>
     <dl>
 ${[latest && row(T("배포일", "Released"), latest.date, "date"), latest && row(T("용량", "Size"), mb(latest.size), "size"),
    row(T("지원 환경", "Requires"), t(w.needs)), row(T("배포처", "Source"), latest ? "GitHub" : "Microsoft Store")].filter(Boolean).join("\n")}
@@ -215,11 +220,11 @@ ${w.history.slice(SHOWN).map(item).join("\n")}
   return page(c, {
     title: `${a.name} | ${T("alto의 앱 다운로드", "alto's App Downloads")}`,
     description: `${a.name}: ${a.tagline[lang === "ko" ? 0 : 1]}. ${a.summary[lang === "ko" ? 0 : 1]}`,
-    connect: (w && w.tag) || (d && d.tag) ? "https://api.github.com" : null,
+    connect: [((w && w.tag) || (d && d.tag)) && GITHUB_API, w && w.kind === "store" && STORE_API].filter(Boolean).join(" "),
     body: `
 <p class="crumb"><a href="${home}">${T("앱 목록", "Apps")}</a></p>
 <section class="app-head">
-  <img src="${root}${a.icon}" alt="" width="72" height="72">
+  <img class="icon-${a.id}" src="${root}${a.icon}" alt="" width="72" height="72">
   <div>
     <h1>${a.name}</h1>
     <p class="tagline">${t(a.tagline)}</p>

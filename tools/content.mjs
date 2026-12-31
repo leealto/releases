@@ -12,7 +12,9 @@ const GOOGLE_PLAY = "https://play.google.com/store/apps/details?id=";
 const MS_STORE = "https://apps.microsoft.com/detail/";
 
 // windows.kind
-//   "store": Microsoft Store에서 설치. 스토어에 새 버전이 공개되면 version을 고칩니다.
+//   "store": Microsoft Store에서 설치. url의 마지막 부분이 Store의 제품 ID입니다.
+//            방문자의 브라우저가 Store의 공개 상품 정보에서 최신 버전을 읽어 자동으로 바꿉니다.
+//            version은 접속하지 못할 때 보이는 내용입니다. 다른 내용을 고칠 때 함께 맞춥니다.
 //   "file" : GitHub 릴리스의 실행 파일. tag(태그 앞부분)와 file(파일 이름)로 찾습니다.
 //            방문자의 브라우저가 GitHub에서 최신 릴리스를 읽어 버전, 용량, 다운로드 주소를 자동으로 바꿉니다.
 //            history는 GitHub에 접속하지 못할 때 보이는 내용이자, 두 언어로 정리한 버전 기록입니다.
@@ -22,7 +24,7 @@ export const APPS = [
   {
     id: "altosmemo",
     name: "altosMEMO",
-    icon: "icons/altosmemo.svg?v=gradient1",
+    icon: "icons/altosmemo.svg?v=transparent1",
     tagline: ["PC와 휴대폰에서 동기화되는 메모 앱", "Notes that sync between your PC and phone"],
     summary: ["메모 제목으로 관련 메모가 자동 연결되며, PC에서는 바탕 화면에 스티키 메모로 고정할 수 있습니다.",
               "Related notes link to each other by title, and on a PC you can pin any note to your desktop as a sticky note."],
@@ -64,12 +66,12 @@ export const APPS = [
   {
     id: "altospdf",
     name: "altosPDF",
-    icon: "icons/altospdf.svg?v=gradient1",
+    icon: "icons/altospdf.svg?v=transparent1",
     tagline: ["PDF 열람·편집 앱", "PDF viewer and editor"],
     summary: ["Windows 버전에서는 본문 수정과 페이지 편집까지 가능하며, Android 버전은 열람 전용입니다.",
               "Edit text and rearrange pages on Windows. The Android version is for reading."],
     windows: {
-      kind: "store", version: "1.13.0", url: MS_STORE + "9MXWLNJFTJ81",
+      kind: "store", version: "1.13.1", url: MS_STORE + "9MXWLNJFTJ81",
       needs: ["Windows 10(버전 1809 이상), Windows 11 (64비트)", "Windows 10 (version 1809 or later) and Windows 11, 64-bit"],
       note: ["설치와 업데이트는 Microsoft Store가 처리합니다. GitHub 배포는 종료되어 이전 실행 파일(1.12.0 이하)은 더 이상 업데이트되지 않으므로, 앱 설정에서 「Windows 통합 제거」를 누르고 파일을 삭제한 후 Store 버전을 설치하시기 바랍니다.",
              "Microsoft Store handles installation and updates. GitHub downloads have ended, so the older file (1.12.0 and earlier) no longer receives updates: remove the Windows integration in its settings, delete the file, then install the Store version."],
@@ -108,7 +110,7 @@ export const APPS = [
   {
     id: "altossnap",
     name: "altosSNAP",
-    icon: "icons/winsnaplayout.svg?v=gradient1",
+    icon: "icons/winsnaplayout.svg?v=transparent1",
     tagline: ["창 배치 저장·복원 프로그램", "Save and restore window layouts"],
     summary: ["여러 창의 위치와 크기를 최대 9개까지 저장하고, 단축키로 즉시 복원합니다.",
               "Save up to nine arrangements of your windows and bring any of them back with a shortcut."],
@@ -154,7 +156,7 @@ export const APPS = [
   {
     id: "altostimer",
     name: "altosTimer",
-    icon: "icons/altostimer.svg?v=gradient1",
+    icon: "icons/altostimer.svg?v=transparent1",
     tagline: ["최대 5단계를 연속 실행하는 타이머", "A timer that runs up to five steps in a row"],
     summary: ["조리, 업무, 운동처럼 순서가 있는 작업을 단계별로 안내합니다. 현재 정식 출시 전 비공개 테스트 중입니다.",
               "Guides you through cooking, work or exercise step by step. It is in closed testing before its public release."],

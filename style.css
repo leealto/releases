@@ -105,6 +105,11 @@ footer a + a { margin-left: 20px; }
 .crumb { margin-top: 40px; font-size: .92rem; }
 .crumb a::before { content: "←"; margin-right: 6px; }
 .app-head { margin-top: 16px; display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px 20px; align-items: center; }
+/* 앱 아이콘의 표시 배율. 기준은 leealto/alto-icons의 README */
+.icon-altosmemo { transform: scale(1.52); }
+.icon-altospdf { transform: scale(1.476); }
+.icon-altossnap { transform: scale(1.447); }
+.icon-altostimer { transform: scale(1.389); }
 .app-head h1 { font-size: clamp(2rem, 4.4vw, 2.75rem); line-height: 1.15; }
 .app-head > p { grid-column: 1 / -1; max-width: 44em; }
 .install { margin-top: 40px; }
