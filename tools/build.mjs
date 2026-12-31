@@ -72,7 +72,7 @@ ${body.trim()}
 </main>
 <footer>
   <p>${T("개인 개발자 alto가 운영하는 비상업 배포 페이지입니다.", "A non-commercial download site run by alto, an independent developer.")}</p>
-  <p><a href="mailto:${SITE.email}">${SITE.email}</a><a href="${RELEASES}">${T("GitHub 배포 목록", "GitHub releases")}</a></p>
+  <p><a href="mailto:${SITE.email}">${SITE.email}</a></p>
 </footer>
 </body>
 </html>
